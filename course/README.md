@@ -2,6 +2,22 @@
 
 这是课程分支的 Windows CPU 工具。实验设计、输入来源和记录见[资料仓库](https://github.com/L1rics06/qwen-materials)。保留上游根目录的说明，课程改动集中在此目录。
 
+## A1 · 在 CPU 上生成第一句话
+
+已部署的电脑在核心仓库根目录直接运行下面的命令。初次部署先按下节构建，再运行 `python course/a1.py --fetch` 下载并核验模型。再次执行只校验已有文件。
+
+```powershell
+python course/a1.py --trace "一个字节等于多少位？请用一句话回答。"
+python course/a1.py "用一句话解释什么是缓存。"
+python course/read_weights.py 68990
+```
+
+单轮、离线、CPU 六线程。每次重新加载模型，最多输入 1536 个 token（含模板），默认生成上限 128，可用 `-n` 调至 256。省略问题会提示输入。没有后台服务，不保存对话。读取权重示例使用仓库的 gguf-py，如缺依赖运行 `python -m pip install ./gguf-py`。
+
+[A1 实验笔记](A1.md)解释文件格式、分词、生成过程和权重的真实取值。完整模型只存放在本机，A1 脚本直接使用官方 Q8_0。后续量化对照实验将单独准备同源输入。
+
+## 构建与测试
+
 在核心仓库根目录运行。需要 Python 3.11+、Git、CMake 和 Visual Studio 的 C++ 桌面开发工具（含 Windows SDK）。本机使用 VS 2026 和 CMake 4.2。VS 2022 可传入 `-Generator "Visual Studio 17 2022"`，切换生成器需使用新的构建目录。
 
 ```powershell
@@ -10,7 +26,9 @@ python -m unittest discover -s course -v
 python course/bench.py ../local/models/example.gguf --dry-run
 ```
 
-构建生成 Release 版 `llama-bench` 和 `llama-quantize`，启用本机 CPU 指令集。仅处理本地模型，不依赖网络下载权重。设备列表可能为空，CPU 版本无可列出的加速卡。
+构建生成 Release 版 `llama-bench`、`llama-quantize`、`llama-completion`、`llama-tokenize` 和课程示例 `qwen-step`，启用本机 CPU 指令集。设备列表可能为空，CPU 版本无可列出的加速卡。模型尚未下载时，真实推理测试会跳过。
+
+## 性能测量
 
 选定输入后，将示例文件名换成实际的单文件 GGUF。先记录来源、修订号和量化过程，再运行下列命令。
 
@@ -20,4 +38,4 @@ python course/bench.py ../local/models/example.gguf --threads 6 --repeats 5
 
 保持上游默认预热，分别测 512 token 提示处理与 128 token 逐步生成。六线程仅为起点。每次运行在 `../local/runs/<UTC时间>/` 留下原始 JSON、标准错误和运行清单。清单记录当前 Git 版本，实际编译版本以原始 JSON 的 `build_commit` 为准。更改代码后先重新构建。记录失败原因，检查本地路径及敏感信息后再归档到资料仓库。
 
-脚本检查两个阶段和每轮吞吐是否齐全。单元测试使用合成记录，不代表硬件跑分。真实请求的首字延迟和输出质量需要另测。
+脚本检查两个阶段和每轮吞吐是否齐全。基准解析测试使用合成记录，不代表硬件跑分。真实请求的首字延迟和输出质量需要另测。
