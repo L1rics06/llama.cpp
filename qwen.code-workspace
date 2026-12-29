@@ -1,0 +1,15 @@
+{
+    "folders": [
+        { "name": "01  核心代码 · llama.cpp", "path": "../core" },
+        { "name": "02  资料与报告", "path": "." },
+        { "name": "03  本地文件 · 不提交", "path": "../local" }
+    ],
+    "settings": {
+        "git.autoRepositoryDetection": true,
+        "search.exclude": {
+            "**/build-course-*/**": true,
+            "**/*.gguf": true,
+            "**/*.safetensors": true
+        }
+    }
+}
