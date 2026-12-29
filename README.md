@@ -2,11 +2,12 @@
 
 计算机组成与体系结构课程项目 · 先完成推理调优工具，再开展 C 与 AVX2 实验
 
-**权重量化后，CPU 用多少线程生成回答最快？** 暂选 Qwen3-1.7B。先测 CPU 并实现选线程工具，以 RTX 4060 Laptop 做后端对照，再通过小型点积实验研究低位宽计算的成本。尚无模型实测结果。
+**权重量化后，CPU 用多少线程生成回答最快？** 已完成 Qwen3-1.7B Q8_0 的 CPU 单轮推理和权重读取。线程调优、GPU 对照与性能测量待开展。
 
 | 入口 | 内容 |
 | --- | --- |
 | [核心仓库课程分支](https://github.com/L1rics06/llama.cpp/tree/course/qwen-inference/course) | 构建、测试、实验脚本 |
+| [A1 部署与生成记录](https://github.com/L1rics06/llama.cpp/blob/course/qwen-inference/course/A1.md) | 真实分词、量化权重、逐步生成和复现命令 |
 | [上游 llama.cpp](https://github.com/ggml-org/llama.cpp) | 推理框架、量化工具和基准实现 |
 | [当前两阶段计划](discussions/002-plan.md) | 阶段目标、首个实验和验收条件 |
 | [第一次选题讨论](discussions/001-topic.md) | 早期备选方案，后续安排以两阶段计划为准 |
@@ -27,6 +28,12 @@ code materials/qwen.code-workspace
 ```
 
 两个仓库分别提交。核心仓库的 `origin` 是个人 fork，`upstream` 指向原项目。课程工作在 `course/qwen-inference`，保留 `master` 跟踪上游。请用各自的 Git 身份提交实际完成的工作。
+
+资料仓库的 `main` 也保留在 [fork 的 course/materials 分支](https://github.com/L1rics06/llama.cpp/tree/course/materials)，保留同一批提交的全部历史。新电脑可用以下命令同步。本机已配置 `fork` 远端，可在资料仓库推送 `origin main` 后执行 `git push fork` 更新副本。
+
+```powershell
+git -C materials push https://github.com/L1rics06/llama.cpp.git main:refs/heads/course/materials
+```
 
 ## 提交前核对
 

@@ -5,7 +5,7 @@
 | llama.cpp | [建仓基点 4ce0974e7](https://github.com/ggml-org/llama.cpp/tree/4ce0974e706b419540b3b3e94d08210963761654) | [MIT](https://github.com/ggml-org/llama.cpp/blob/4ce0974e706b419540b3b3e94d08210963761654/LICENSE)，第三方组件单独核对 |
 | 测量工具 | [llama-bench 使用说明](https://github.com/ggml-org/llama.cpp/tree/4ce0974e706b419540b3b3e94d08210963761654/tools/llama-bench) | 同上，使用工具内部生成的性能测试输入 |
 | 候选模型 | [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B)，未下载，revision 待锁定 | 模型卡标明 Apache-2.0 |
-| 官方量化参考 | [Qwen/Qwen3-1.7B-GGUF 文件清单](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/main) | Apache-2.0，查阅时列有 Q8_0，未用于实测 |
+| A1 官方量化模型 | [Qwen/Qwen3-1.7B-GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077)，[下载来源与哈希记录](https://github.com/L1rics06/llama.cpp/blob/course/qwen-inference/course/A1.md) | Apache-2.0，Q8_0 用于 CPU 推理演示，后续独立准备同源量化对照 |
 | 课程说明 | 选题、评分、双仓库管理截图与报告模板套件 | 教学资料，原件仅本机保存 |
 
 正式实验新增记录时，写明下载 URL、修订号、文件名、字节数、SHA-256、许可证和获取日期。自制量化文件还要写明父文件哈希、转换工具版本、量化命令和参数。自编测试题记录作者、版本、生成和核对方法及可公开范围。
