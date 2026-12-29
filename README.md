@@ -1,14 +1,15 @@
 # Qwen 小模型的本机推理实验
 
-计算机组成与体系结构课程项目 · 选题讨论中
+计算机组成与体系结构课程项目 · 先完成推理调优工具，再开展 C 与 AVX2 实验
 
-**同一台笔记本上，把模型权重从 8 位压到约 4 位，读提示词和逐字回答分别能快多少？** 暂选 Qwen3-1.7B，先比较 CPU，再加入 RTX 4060 Laptop。实验尚未开始，所有配置都是候选方案。
+**权重量化后，CPU 用多少线程生成回答最快？** 暂选 Qwen3-1.7B。先测 CPU 并实现选线程工具，以 RTX 4060 Laptop 做后端对照，再通过小型点积实验研究低位宽计算的成本。尚无模型实测结果。
 
 | 入口 | 内容 |
 | --- | --- |
 | [核心仓库课程分支](https://github.com/L1rics06/llama.cpp/tree/course/qwen-inference/course) | 构建、测试、实验脚本 |
 | [上游 llama.cpp](https://github.com/ggml-org/llama.cpp) | 推理框架、量化工具和基准实现 |
-| [第一次选题讨论](discussions/001-topic.md) | 备选题目、工作量、可以自己实现的部分 |
+| [当前两阶段计划](discussions/002-plan.md) | 阶段目标、首个实验和验收条件 |
+| [第一次选题讨论](discussions/001-topic.md) | 早期备选方案，后续安排以两阶段计划为准 |
 | [从 Agent 到 CPU](docs/inference.md) | 推理分阶段、量化和内存带宽 |
 | [实验设计](experiments/README.md) · [环境](experiments/environment.md) | 基线、指标、复现条件 |
 | [来源记录](sources/README.md) · [报告提纲](report/README.md) · [答辩](slides/README.md) | 来源、许可、报告与演示 |
