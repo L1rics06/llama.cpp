@@ -16,6 +16,10 @@ python course/read_weights.py 68990
 
 [A1 实验笔记](A1.md)解释文件格式、分词、生成过程和权重的真实取值。完整模型只存放在本机，A1 脚本直接使用官方 Q8_0。后续量化对照实验将单独准备同源输入。
 
+## A2 · 同源权重量化
+
+已完成 FP16、Q8_0 和 Q4_K_M 的转换、逐组编码核对和生成测试。见 [A2 复现步骤](A2.md)。A2 三份 GGUF 都在 `../local/models/a2/`，实验时请明确传入路径，避免混用 A1 下载的官方 Q8。
+
 ## 构建与测试
 
 在核心仓库根目录运行。需要 Python 3.11+、Git、CMake 和 Visual Studio 的 C++ 桌面开发工具（含 Windows SDK）。本机使用 VS 2026 和 CMake 4.2。VS 2022 可传入 `-Generator "Visual Studio 17 2022"`，切换生成器需使用新的构建目录。

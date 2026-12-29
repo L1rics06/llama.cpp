@@ -59,8 +59,8 @@ def trace_tokens(log, answer):
     print("[生成结束]")
 
 
-def run(question, limit, trace):
-    result = subprocess.run([BIN / "qwen-step.exe", MODEL, str(limit)],
+def run(question, limit, trace, model=MODEL):
+    result = subprocess.run([BIN / "qwen-step.exe", model, str(limit)],
                             input=format_prompt(question), capture_output=True)
     log = result.stderr.decode("utf-8", errors="replace")
     if result.returncode:
@@ -73,23 +73,26 @@ def run(question, limit, trace):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("question", nargs="?")
+    parser.add_argument("--model", type=Path, default=MODEL, help="Local Qwen3 GGUF with the same chat template")
     parser.add_argument("--fetch", action="store_true", help="Download if missing and verify SHA-256")
     parser.add_argument("--trace", action="store_true", help="Show token IDs and softmax probabilities")
     parser.add_argument("-n", type=int, default=128, help="Max generated tokens (1-256)")
     args = parser.parse_args()
     if args.fetch:
+        if args.model != MODEL:
+            parser.error("--fetch only downloads the A1 model")
         fetch()
         if args.question is None:
             return
-    if not MODEL.is_file():
-        parser.error("先运行 python course/a1.py --fetch")
+    if not args.model.is_file():
+        parser.error(f"找不到模型 {args.model}")
     if not (BIN / "qwen-step.exe").is_file():
         parser.error("先运行 ./course/build-cpu.ps1")
     if not 1 <= args.n <= 256:
         parser.error("-n 应在 1 到 256 之间")
     question = args.question if args.question is not None else input("单轮提问 > ")
     try:
-        run(question, args.n, args.trace)
+        run(question, args.n, args.trace, args.model.resolve())
     except ValueError as error:
         parser.error(str(error))
 
