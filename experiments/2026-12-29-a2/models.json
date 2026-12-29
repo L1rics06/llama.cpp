@@ -1,0 +1,19 @@
+{
+  "F16": {
+    "name": "Qwen3-1.7B-F16.gguf",
+    "bytes": 3447349088,
+    "sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839"
+  },
+  "Q8_0": {
+    "name": "Qwen3-1.7B-Q8_0.gguf",
+    "bytes": 1834432064,
+    "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7",
+    "parent_sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839"
+  },
+  "Q4_K_M": {
+    "name": "Qwen3-1.7B-Q4_K_M.gguf",
+    "bytes": 1107414592,
+    "sha256": "1ac7b1f7bcd7b42c98879565f19ab264dff12beb1905d32ba95f92cab5c4d5de",
+    "parent_sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839"
+  }
+}
