@@ -1,6 +1,17 @@
 import unittest
 
-from bench import check_rows
+from pathlib import Path
+
+from bench import check_rows, command
+
+
+class CommandTest(unittest.TestCase):
+    def test_native_default(self):
+        self.assertNotIn("-t", command(Path("model.gguf"), None, 5))
+
+    def test_override_threads(self):
+        cmd = command(Path("model.gguf"), 6, 5)
+        self.assertEqual(cmd[cmd.index("-t") + 1], "6")
 
 
 class ResultTest(unittest.TestCase):

@@ -21,18 +21,24 @@ def check_rows(rows, repeats):
             raise ValueError("Missing or invalid throughput samples")
 
 
+def command(model, threads, repeats):
+    cmd = [str(BENCH), "-m", model.name, "-ngl", "0"]
+    if threads is not None:
+        cmd.extend(["-t", str(threads)])
+    return [*cmd, "-p", "512", "-n", "128", "-r", str(repeats), "-o", "json"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path, help="Local GGUF file")
-    parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--threads", type=int, help="Omit to measure llama-bench's own default")
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--dry-run", action="store_true", help="Print the command without reading files")
     args = parser.parse_args()
-    if min(args.threads, args.repeats) < 1:
+    if args.repeats < 1 or (args.threads is not None and args.threads < 1):
         parser.error("Threads and repeats must be positive")
     model = args.model.resolve()
-    cmd = [str(BENCH), "-m", model.name, "-ngl", "0", "-t", str(args.threads),
-           "-p", "512", "-n", "128", "-r", str(args.repeats), "-o", "json"]
+    cmd = command(model, args.threads, args.repeats)
     print("Working directory:", model.parent)
     print(subprocess.list2cmdline(cmd))
     if args.dry_run:
@@ -62,7 +68,7 @@ def main():
     check_rows(rows, args.repeats)
     for row in rows:
         label = "pp512" if row["n_prompt"] else "tg128"
-        print(f"{label}: {row['avg_ts']:.2f} tokens/s")
+        print(f"{label}: {row['avg_ts']:.2f} tokens/s ({row['n_threads']} threads)")
 
 
 if __name__ == "__main__":

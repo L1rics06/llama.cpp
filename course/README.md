@@ -33,8 +33,11 @@ python course/bench.py ../local/models/example.gguf --dry-run
 选定输入后，将示例文件名换成实际的单文件 GGUF。先记录来源、修订号和量化过程，再运行下列命令。
 
 ```powershell
+python course/bench.py ../local/models/example.gguf
 python course/bench.py ../local/models/example.gguf --threads 6 --repeats 5
 ```
+
+第一条命令完全省略 `-t`，测量当前机器上 llama-bench 的默认配置。第二条只改变线程数。用输出中的 `n_threads` 核对实际取值。
 
 保持上游默认预热，分别测 512 token 提示处理与 128 token 逐步生成。六线程仅为起点。每次运行在 `../local/runs/<UTC时间>/` 留下原始 JSON、标准错误和运行清单。清单记录当前 Git 版本，实际编译版本以原始 JSON 的 `build_commit` 为准。更改代码后先重新构建。记录失败原因，检查本地路径及敏感信息后再归档到资料仓库。
 
