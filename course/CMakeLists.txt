@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+project(qwen_course LANGUAGES C)
+
+set(root "${CMAKE_CURRENT_SOURCE_DIR}/..")
+set(cpu "${root}/build-course-cpu")
+add_executable(qwen-step step.c)
+target_compile_features(qwen-step PRIVATE c_std_11)
+if(MSVC)
+    target_compile_options(qwen-step PRIVATE /utf-8)
+endif()
+target_include_directories(qwen-step PRIVATE "${root}/include" "${root}/ggml/include")
+target_link_libraries(qwen-step PRIVATE "${cpu}/src/Release/llama.lib")
+set_target_properties(qwen-step PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${cpu}/bin/Release")
