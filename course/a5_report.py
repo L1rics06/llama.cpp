@@ -53,7 +53,12 @@ def write_csv(path, rows):
     with path.open("w", encoding="utf8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            # Remove Markdown line-end spaces only from the display exports.
+            # Raw text and all scores come from the unchanged JSONL records.
+            writer.writerow({key: re.sub(r"[ \t]+(?=\r?\n)", "", value)
+                             if key in ("response", "content") else value
+                             for key, value in row.items()})
 
 
 def last_integer(row):
