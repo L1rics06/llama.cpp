@@ -1,0 +1,162 @@
+[
+  {
+    "group": 0,
+    "logical": 0,
+    "core": 0,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 1,
+    "core": 0,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 2,
+    "core": 2,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 3,
+    "core": 2,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 4,
+    "core": 4,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 5,
+    "core": 4,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 6,
+    "core": 6,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 7,
+    "core": 6,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 8,
+    "core": 8,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 9,
+    "core": 8,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 10,
+    "core": 10,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 11,
+    "core": 10,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  {
+    "group": 0,
+    "logical": 12,
+    "core": 12,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 13,
+    "core": 13,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 14,
+    "core": 14,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 15,
+    "core": 15,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 16,
+    "core": 16,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 17,
+    "core": 17,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 18,
+    "core": 18,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  },
+  {
+    "group": 0,
+    "logical": 19,
+    "core": 19,
+    "cache": 0,
+    "numa": 0,
+    "level": 0
+  }
+]

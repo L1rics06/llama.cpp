@@ -2,12 +2,14 @@
 
 计算机组成与体系结构课程项目 · 先完成推理调优工具，再开展 C 与 AVX2 实验
 
-**权重量化后，CPU 用多少线程生成回答最快？** 已完成 CPU 单轮推理、[首轮线程预实验](experiments/2026-12-29-q8-cpu/README.md)和[同源量化与误差核验](experiments/2026-12-29-a2/README.md)。自动调优与 GPU 对照待开展。
+**权重量化后，CPU 用多少线程生成回答最快？** 本机 [A3 线程扫描](experiments/2026-12-30-a3/README.md)中，三种格式的生成吞吐均在默认 14 线程达到最高均值。Q4_K_M 达到 40.95 token/s，约为同线程 Q8_0 的 1.46 倍。复测时 20 线程波动较大，暂保留默认配置。独立输入验证、质量检查和 GPU 对照待开展。
 
 | 入口 | 内容 |
 | --- | --- |
 | [核心仓库课程分支](https://github.com/L1rics06/llama.cpp/tree/course/qwen-inference/course) | 构建、测试、实验脚本 |
 | [A1 部署与生成记录](https://github.com/L1rics06/llama.cpp/blob/course/qwen-inference/course/A1.md) | 真实分词、量化权重、逐步生成和复现命令 |
+| [线程预实验](experiments/2026-12-29-q8-cpu/README.md) · [A2 同源量化](experiments/2026-12-29-a2/README.md) | 起始基线、编码误差和模型大小 |
+| [A3 原理](docs/a3-cpu.md) · [实测曲线与原始数据](experiments/2026-12-30-a3/README.md) | 用 C 循环理解线程并行、缓存和内存带宽 |
 | [交付安排](discussions/003-deadline.md) | 按 1 月 1 日晚倒排实验、复现和报告 |
 | [上游 llama.cpp](https://github.com/ggml-org/llama.cpp) | 推理框架、量化工具和基准实现 |
 | [当前两阶段计划](discussions/002-plan.md) | 阶段目标、首个实验和验收条件 |

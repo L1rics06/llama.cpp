@@ -1,0 +1,32 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "build": "40ac95b10",
+  "bench_sha256": "a231f64862efea98907629ecfdfbd88e1a283d8576016ece5c20541ea7f4ff48",
+  "default_threads": 14,
+  "models": {
+    "F16": {
+      "sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839",
+      "threads": 14,
+      "tg128": 16.129412,
+      "pp512": 148.804278,
+      "speedup_vs_default": 1.0,
+      "sweep_seconds": 692.877
+    },
+    "Q8_0": {
+      "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7",
+      "threads": 14,
+      "tg128": 28.01893,
+      "pp512": 91.517957,
+      "speedup_vs_default": 1.0,
+      "sweep_seconds": 858.181
+    },
+    "Q4_K_M": {
+      "sha256": "1ac7b1f7bcd7b42c98879565f19ab264dff12beb1905d32ba95f92cab5c4d5de",
+      "threads": 14,
+      "tg128": 40.947142,
+      "pp512": 243.366546,
+      "speedup_vs_default": 1.0,
+      "sweep_seconds": 554.533
+    }
+  }
+}
