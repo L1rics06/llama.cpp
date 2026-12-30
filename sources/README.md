@@ -3,6 +3,7 @@
 | 材料 | 版本和出处 | 许可或使用范围 |
 | --- | --- | --- |
 | llama.cpp | [建仓基点 4ce0974e7](https://github.com/ggml-org/llama.cpp/tree/4ce0974e706b419540b3b3e94d08210963761654) | [MIT](https://github.com/ggml-org/llama.cpp/blob/4ce0974e706b419540b3b3e94d08210963761654/LICENSE)，第三方组件单独核对 |
+| A4 官方发行包 | [b13792 Windows CUDA 13.5 x64](https://github.com/ggml-org/llama.cpp/releases/tag/b13792)，2026-12-30 获取。[文件与校验值](../experiments/2026-12-30-a4/plan.json) | llama.cpp 使用 MIT。CUDA Runtime、cuBLAS 等组件适用 [NVIDIA CUDA 条款](https://docs.nvidia.com/cuda/eula/index.html)。只在本地使用，仓库不分发二进制 |
 | 测量工具 | [llama-bench 使用说明](https://github.com/ggml-org/llama.cpp/tree/4ce0974e706b419540b3b3e94d08210963761654/tools/llama-bench) | 同上，使用工具内部生成的性能测试输入 |
 | A2 高精度权重 | [Qwen/Qwen3-1.7B](https://modelscope.cn/models/Qwen/Qwen3-1.7B)，[逐文件修订号、大小与 SHA-256](https://github.com/L1rics06/llama.cpp/blob/b673025a1/course/a2-source.json) | Apache-2.0，[转换与误差记录](../experiments/2026-12-29-a2/README.md) |
 | A1 官方量化模型 | [Qwen/Qwen3-1.7B-GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/90862c4b9d2787eaed51d12237eafdfe7c5f6077)，[下载来源与哈希记录](https://github.com/L1rics06/llama.cpp/blob/course/qwen-inference/course/A1.md) | Apache-2.0，Q8_0 用于 CPU 推理演示，后续独立准备同源量化对照 |
