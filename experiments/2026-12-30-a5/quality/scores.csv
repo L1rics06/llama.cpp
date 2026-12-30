@@ -1,0 +1,4 @@
+model,json,tool,arguments,calls,math_format,math,logic_format,logic,correct,same_tokens,same_score,limit
+F16,17,17,13,13,7,4,20,11,28,60,60,1
+Q8_0,17,17,13,13,6,4,20,12,29,60,60,3
+Q4_K_M,19,19,12,12,8,3,20,11,26,60,60,0

@@ -1,0 +1,4 @@
+before,after,both_correct,lost,gained,both_wrong
+F16,Q8_0,28,0,1,31
+F16,Q4_K_M,24,4,2,30
+Q8_0,Q4_K_M,25,4,1,30

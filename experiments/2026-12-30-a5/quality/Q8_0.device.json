@@ -1,0 +1,9 @@
+{
+  "start": "2026-12-30T10:22:36.669802+00:00",
+  "evidence": [
+    "0.00.222.997 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 7106 MiB free",
+    "0.00.434.042 I load_tensors: offloaded 29/29 layers to GPU",
+    "0.00.434.046 I load_tensors:        CUDA0 model buffer size =  1743.77 MiB",
+    "0.01.068.473 I llama_kv_cache:      CUDA0 KV buffer size =   224.00 MiB"
+  ]
+}

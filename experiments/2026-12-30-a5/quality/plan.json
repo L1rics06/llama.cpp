@@ -1,0 +1,97 @@
+{
+  "release": "b13792",
+  "upstream": "4ce0974e706b419540b3b3e94d08210963761654",
+  "flags": [
+    "--offline",
+    "--no-webui",
+    "--no-slots",
+    "--no-cache-prompt",
+    "--fit",
+    "off",
+    "-np",
+    "1",
+    "-c",
+    "2048",
+    "-dev",
+    "CUDA0",
+    "-ngl",
+    "99",
+    "-t",
+    "14",
+    "--verbose"
+  ],
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "n_predict": 64,
+    "cache_prompt": false,
+    "stream": false,
+    "return_tokens": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "repeat_penalty": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "min_p": 0.0
+  },
+  "models": {
+    "F16": {
+      "name": "Qwen3-1.7B-F16.gguf",
+      "bytes": 3447349088,
+      "sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839"
+    },
+    "Q8_0": {
+      "name": "Qwen3-1.7B-Q8_0.gguf",
+      "bytes": 1834432064,
+      "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7",
+      "parent_sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839"
+    },
+    "Q4_K_M": {
+      "name": "Qwen3-1.7B-Q4_K_M.gguf",
+      "bytes": 1107414592,
+      "sha256": "1ac7b1f7bcd7b42c98879565f19ab264dff12beb1905d32ba95f92cab5c4d5de",
+      "parent_sha256": "b1ae34f003019ffe502e9374d84b64d7c334ededbf959c040011f3965ede7839"
+    }
+  },
+  "files": {
+    "llama-server.exe": "c0a2dd506b672e7b16e7122b4297033803e2349c1f14e2aaf637bee83f600d8e",
+    "cublas64_13.dll": "db5a1d5a0ed0ef126e005fc7449d3584353aaeb8739a18d716fe74be1254a3da",
+    "cublasLt64_13.dll": "ca478e1ea932f883ef4fc284f8f33d910079df4e77f9a2ec38d9b4387795f96f",
+    "cudart64_13.dll": "16ab35d8150b6105b7e49da264d360db4ece090157ad48d226c1dc7254136008",
+    "ggml-base.dll": "09bac892a30994600d7c268779ec64fd6f1fd9e7a96b00128d83a6f475ebdbfb",
+    "ggml-cpu-alderlake.dll": "e7d2fe6e8838c358bc6ff129207c927aafe9bf1326eb7b583c5ef5562d363e8d",
+    "ggml-cpu-cannonlake.dll": "9e49376c3931ef1623b494a1d552f29d70687d878cc20f6373a3753e4a3b75f6",
+    "ggml-cpu-cascadelake.dll": "e3ed268aec73c78f365987c69bfd5aed330d3b08de5ace4731982065627ece87",
+    "ggml-cpu-cooperlake.dll": "5576a6b686cac56c6b5a05e78bfae1f3a059768db723ea7459b45184d65d422a",
+    "ggml-cpu-haswell.dll": "dfc0df147f1edb1b9474b7ca0930a9b62b675d5fdf098ee80e5f861a16bf0c2f",
+    "ggml-cpu-icelake.dll": "d87adea15a28b4866d7683717af6a16e2d6d345a9bc4bf2703966b58635a7ae6",
+    "ggml-cpu-ivybridge.dll": "628caa29ac30134e033a2280e5879a9694d8ea0cb055a26f8227e8e6d89acca2",
+    "ggml-cpu-piledriver.dll": "13e89f7f0f8d1f4c2313a1f2bc9b3c53c437481d6ccea477b5897acbe8fa298f",
+    "ggml-cpu-sandybridge.dll": "8ab77141b9af431d90212b98acec0481a2be2160e0254ab6b1849bede02418c1",
+    "ggml-cpu-sapphirerapids.dll": "a8feec6947c905f7e45cdc508edcd1be5fd7735ef59b4032a785700dfa7bea1d",
+    "ggml-cpu-skylakex.dll": "55682574f4190428aeeea2002e82aef6398449987d440a07e3a37a28535ab180",
+    "ggml-cpu-sse42.dll": "df1790dedef95db6da21356244158610da93892977662ddeca0285234508bacf",
+    "ggml-cpu-x64.dll": "de9abdf9c817bc02c567a37b853e2cec4e2146aecd92a076b1147818eecf8488",
+    "ggml-cpu-zen4.dll": "d1f15c6937e1cb7969984cc4b4fff1deef2a04a4d366cc85bb452e266b4090a7",
+    "ggml-cuda.dll": "722577ff5dd781ebbb6a7f2b71e732a48a60dc117f194b2e2685e661a0f816f1",
+    "ggml-rpc.dll": "5890ab238c77d737319c304c979876673f8d8f3ab961568ff6abd8e95bdc8f7e",
+    "ggml.dll": "64f1c76fadc58a12748c7176ed5f1377ffa40c8897e489ba7316f5fdfad22457",
+    "libomp.dll": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+    "llama-batched-bench-impl.dll": "281a6a2b1acfe8921ef15bdbc24f164c0a39c43279fdf6dce4c117eb58882175",
+    "llama-bench-impl.dll": "7315436191015cc5edd71fb5c4aab3d21687eb99eb25ac188a07f475aad64fc0",
+    "llama-cli-impl.dll": "e28197a187c5a0599beb23d04e3336197b297b667d84ed4cd5f1d12e2093f263",
+    "llama-common.dll": "d8db26e4bf509468aa355528ca9f28543c79e2a320673fb4a0504f595e8f28a8",
+    "llama-completion-impl.dll": "016d009b2e9fbb129d47adf1b3cb0917cbdebbe11bc366cd5023aa2ad2be9213",
+    "llama-fit-params-impl.dll": "14af1a23c7271a7d68865037ed280ff0e0be340e79a1db92260ae0b2390da4d6",
+    "llama-perplexity-impl.dll": "32427c9b183ea978fbba234ef526b86893a087ae8d48dae082eda206fe76fefc",
+    "llama-quantize-impl.dll": "586858b7bb87897312a2e4594d633dabd2bbcb1205379705ca12e3f85f61b6ef",
+    "llama-server-impl.dll": "282bf2a16c58cde6d4a22a48ec1d6418a7d02509678bc739dcca48cefd71e43b",
+    "llama.dll": "46d94958dd48af1f11c626647e6394ae2b3f3f2bec9606c010328d6ecc70d31b",
+    "mtmd.dll": "9f8506bc2c17c773d8723bf7178536a41abd7c49e5905c0fea15c4ee38a5829b"
+  },
+  "runner_sha256": "d59972d519256adfbad8f93b6fda7da0fc7ac730983e5e2a4f5e5953c2f209b5",
+  "rounds": [
+    "forward",
+    "reverse"
+  ]
+}

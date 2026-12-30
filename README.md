@@ -2,7 +2,7 @@
 
 计算机组成与体系结构课程项目 · 先完成推理调优工具，再开展 C 与 AVX2 实验
 
-**Qwen3-1.7B 在笔记本上能跑多快？** [A3 线程扫描](experiments/2026-12-30-a3/README.md)选择默认 14 线程。[A4 同版本 CPU 与 CUDA 对照](experiments/2026-12-30-a4/README.md)中，Q4_K_M 在 RTX 4060 Laptop GPU 上生成 163.58 token/s，约为同格式 CPU 的 4.46 倍，约为 GPU 上 Q8_0 的 1.53 倍。独立输入验证和质量检查待开展。
+**Qwen3-1.7B 在笔记本上能跑多快？** [A3 线程扫描](experiments/2026-12-30-a3/README.md)选择默认 14 线程。[A4 同版本 CPU 与 CUDA 对照](experiments/2026-12-30-a4/README.md)中，Q4_K_M 在 RTX 4060 Laptop GPU 上生成 163.58 token/s，约为同格式 CPU 的 4.46 倍，约为 GPU 上 Q8_0 的 1.53 倍。[A5 检查](experiments/2026-12-30-a5/README.md)中，Q4_K_M 完整答对 12/20 道模拟工具调用，Q8_0 为 13/20。
 
 | 入口 | 内容 |
 | --- | --- |
@@ -11,6 +11,7 @@
 | [线程预实验](experiments/2026-12-29-q8-cpu/README.md) · [A2 同源量化](experiments/2026-12-29-a2/README.md) | 起始基线、编码误差和模型大小 |
 | [A3 原理](docs/a3-cpu.md) · [实测曲线与原始数据](experiments/2026-12-30-a3/README.md) | 用 C 循环理解线程并行、缓存和内存带宽 |
 | [A4 原理](docs/a4-gpu.md) · [后端对照与显存记录](experiments/2026-12-30-a4/README.md) | 从一行点积理解 CUDA 线程、权重复用和逐步生成 |
+| [A5 实验与原理](experiments/2026-12-30-a5/README.md) · [离线交互页](experiments/2026-12-30-a5/quality/explore.html) | 打开本地 HTML，查看三种模型在每道题上的输出和候选概率 |
 | [交付安排](discussions/003-deadline.md) | 按 1 月 1 日晚倒排实验、复现和报告 |
 | [上游 llama.cpp](https://github.com/ggml-org/llama.cpp) | 推理框架、量化工具和基准实现 |
 | [当前两阶段计划](discussions/002-plan.md) | 阶段目标、首个实验和验收条件 |
