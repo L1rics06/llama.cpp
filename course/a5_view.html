@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A5 · 量化前后，哪个 token 变了？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#182e42;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:1110px;padding:28px 26px}h1{font-size:28px;margin:4px 0 18px}h2{font-size:19px;margin:0 0 8px}
+small,summary,.hint{color:#536779;font-size:13px}button,summary{cursor:pointer}button{font:inherit;color:inherit;background:white;border:1px solid #cdd8e2;border-radius:6px;padding:5px}
+.line{display:grid;grid-template-columns:82px repeat(20,1fr);gap:5px;align-items:center;margin:6px 0}
+button.change{background:#fae0bc;border-color:#e8bf8b;color:#763806}button[aria-pressed=true]{background:#163b57;color:white;border-color:#163b57}
+button:hover{outline:2px solid #398495}header,article{border:1px solid #dbe2e8;border-radius:12px;padding:18px;background:white}
+header{margin:16px 0 10px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tag{font-size:13px;color:#a44718;float:right}.pass{color:#007766}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;background:#f5f7f9;border-radius:7px;padding:10px;margin:10px 0}
+article pre{min-height:95px}article strong{font-size:17px}summary{margin-top:9px}
+.prob{display:grid;grid-template-columns:72px 1fr 74px;gap:6px;align-items:center;margin:6px 0;font:14px Consolas,monospace}
+.prob span:last-child{text-align:right}.bar{background:#edf2f4;height:9px;border-radius:3px;overflow:hidden}.bar div{height:100%;background:#087f78}
+.prob span:first-child{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:14px 0}
+@media(max-width:840px){main{padding:15px}.line{grid-template-columns:repeat(10,1fr)}.line b{grid-column:1/-1}.cards{grid-template-columns:1fr}article pre{min-height:auto}}
+</style>
+<main>
+<small>计算机组成原理　/　A5　·　Qwen3-1.7B　·　CUDA　·　第一轮</small>
+<h1>量化前后，哪个 token 变了？</h1>
+<div class="hint">点击题号查看三版回答。橙色表示严格评分出现分歧，深蓝色为当前题目。</div>
+<nav id="list"></nav>
+<header><h2 id="question"></h2><small>参考答案</small><pre id="gold"></pre>
+<details><summary>展开用户提示词</summary><pre id="promptText"></pre></details></header>
+<div id="position" aria-live="polite"></div><section class="cards" id="cards"></section>
+<footer class="hint">柱长为模型给下一个 token 的概率，只展示前三名。贪心解码选分数最高的一项。高概率也可能答错。单个 token 对应的字节可能无法独立显示。</footer>
+</main>
+<script>
+const items=/*DATA*/[];
+const byId=id=>document.getElementById(id);
+function add(parent,tag,text="",cls=""){const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
+const buttons=[];
+function select(item){
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(items[i]===item)));
+ byId("question").textContent=item.key+"　"+item.question;
+ byId("gold").textContent=item.gold;byId("promptText").textContent=item.prompt;
+ byId("position").textContent=!item.answers[0].probs.length?"候选记录未完整对齐，仅展示原回答。":
+ item.same?"三版生成的 token 完全相同。下方对比第 1 步。":"前 "+(item.step-1)+" 个 token 相同。下方对比首次分歧的第 "+item.step+" 步。";
+ const cards=byId("cards");cards.replaceChildren();
+ for(const a of item.answers){
+  const card=add(cards,"article");
+  add(card,"span",a.label,a.label==="通过"?"tag pass":"tag");add(card,"strong",a.kind);
+  add(card,"pre",a.text);
+  if(a.probs.length)add(card,"small","候选 token 与概率");
+  for(const [token,p] of a.probs){
+   const line=add(card,"div","","prob");add(line,"span",token.replaceAll("\n","↵").replaceAll(" ","␣"));
+   add(add(line,"div","","bar"),"div").style.width=(100*p)+"%";
+   add(line,"span",p<.0001?"<0.01%":p>.9999?">99.99%":(100*p).toFixed(2)+"%");
+  }
+ }
+}
+let line;
+items.forEach((item,i)=>{
+ if(i%20===0){line=add(byId("list"),"div","","line");add(line,"b",["工具调用","整数计算","逻辑选择"][i/20])}
+ const change=new Set(item.answers.map(a=>a.label==="通过")).size>1;
+ const b=add(line,"button",item.key.slice(1),change?"change":"");
+ b.title=item.key+" "+item.question;b.onclick=()=>select(item);buttons.push(b);
+});
+select(items.find(x=>x.key===location.hash.slice(1)) || items[9]);
+</script>
+</html>
