@@ -1,6 +1,6 @@
 # 本地小模型推理实验
 
-这是课程分支的 Windows CPU 工具。实验设计、输入来源和记录见[资料仓库](https://github.com/L1rics06/qwen-materials)。保留上游根目录的说明，课程改动集中在此目录。
+这是课程分支的 Windows CPU 与 CUDA 工具。实验设计、输入来源和记录见[资料仓库](https://github.com/L1rics06/qwen-materials)。保留上游根目录的说明，课程改动集中在此目录。
 
 ## A1 · 在 CPU 上生成第一句话
 
@@ -23,6 +23,10 @@ python course/read_weights.py 68990
 ## A3 · 量化与 CPU 线程数
 
 [A3 实验说明](A3.md)介绍 21 组配置、原始数据检查、内存读取和重排对照。准备好 A2 模型后，在本目录的上一级运行 `python course/a3_report.py --run`。脚本逐组保存 JSON，重新运行时可继续未完成的部分。最终按生成吞吐为每份模型推荐线程数。只分析已归档数据可省略 `--run` 并指定数据目录。
+
+## A4 · 在 NVIDIA 显卡上推理
+
+完成 A2 后，在核心仓库根目录运行 `python course/a4_setup.py`，再运行 `python course/a4_chat.py --stats "一个字节有几位？请用一句话回答。"`。默认使用 Q4_K_M。完整的 CPU 与 CUDA 同版本对照、日志检查和复现方法见 [A4 实验说明](A4.md)。
 
 ## 构建与测试
 
