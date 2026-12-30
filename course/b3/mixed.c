@@ -115,7 +115,7 @@ void swap4(const q8_block *w, const q8_block *x, float *y, int rows, int blocks)
     lookup_rows(w, x, y, rows, blocks, 1);
 }
 // Same dot-call boundary as upstream, meant only for normal Q8_0 codes [-127,127].
-// The multi-row entry points above also handle arbitrary int8 data.
+// swap4 and swap_v additionally require weights without -128 even with the input guard.
 void course_dot(int n, float *restrict s, size_t bs, const void *restrict vx, size_t bx,
                 const void *restrict vy, size_t by, int nrc) {
     (void)bs; (void)bx; (void)by; (void)nrc;
