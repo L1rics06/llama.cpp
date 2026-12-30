@@ -1,0 +1,186 @@
+{
+  "compiler": "clang version 22.1.1 (https://github.com/llvm/llvm-project fef02d48c08db859ef83f84232ed78bd9d1c323a)",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "numpy": "2.3.2",
+  "flags": [
+    "-O3",
+    "-std=c11",
+    "-mavx2",
+    "-mf16c",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "objects": {
+    "scalar": [
+      "loop.c",
+      "-DKERNEL=scalar",
+      "-fno-vectorize",
+      "-fno-slp-vectorize"
+    ],
+    "automatic": [
+      "loop.c",
+      "-DKERNEL=automatic"
+    ],
+    "avx2": [
+      "avx2.c"
+    ],
+    "run": [
+      "run.c"
+    ]
+  },
+  "seed": 20261230,
+  "sources": {
+    "b_simd.py": "f59160762caa5624de873091ea68665b5d68e843c16ea10d468712dbb44e3e7d",
+    "avx2.c": "666947b84b0034826fb1380ff7c8bade6a6af7aef53a693e54f0d147b7c75ccb",
+    "loop.c": "fbeeb8603fe65bc38dcb90fc21d3a2e56c7dd9225afbbf269e1b366e46f29aab",
+    "q8.h": "8393619e275988584532cc009dfccbaf0a8a1aaead7a33f9023c58e93b2d25d6",
+    "run.c": "f6e3183352e27dbc533e45785034aa781748ec8e9ac73847f656c694252b5bfa"
+  },
+  "checks": {
+    "synthetic-8": {
+      "scalar": {
+        "max_abs_error": 2.3972761482582428e-06,
+        "rmse": 1.0657332951115938e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": -31.70932650566101
+      },
+      "automatic": {
+        "max_abs_error": 2.3972761482582428e-06,
+        "rmse": 1.0657332951115938e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": -31.70932650566101
+      },
+      "avx2": {
+        "max_abs_error": 2.3972761482582428e-06,
+        "rmse": 1.0657332951115938e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": -31.70932650566101
+      },
+      "deferred": {
+        "max_abs_error": 3.3247697501792572e-06,
+        "rmse": 1.6718055349583466e-06,
+        "max_delta_scalar": 5.7220458984375e-06,
+        "checksum": -31.709319591522217
+      }
+    },
+    "synthetic-128": {
+      "scalar": {
+        "max_abs_error": 5.746454917243682e-06,
+        "rmse": 1.5553646322271338e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": 117.95571878552437
+      },
+      "automatic": {
+        "max_abs_error": 5.746454917243682e-06,
+        "rmse": 1.5553646322271338e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": 117.95571878552437
+      },
+      "avx2": {
+        "max_abs_error": 5.746454917243682e-06,
+        "rmse": 1.5553646322271338e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": 117.95571878552437
+      },
+      "deferred": {
+        "max_abs_error": 5.662059265887365e-06,
+        "rmse": 1.5884761032706073e-06,
+        "max_delta_scalar": 6.67572021484375e-06,
+        "checksum": 117.95574033260345
+      }
+    },
+    "synthetic-2048": {
+      "scalar": {
+        "max_abs_error": 9.887087799143046e-06,
+        "rmse": 1.4078804498167088e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": 887.6069087944925
+      },
+      "automatic": {
+        "max_abs_error": 9.887087799143046e-06,
+        "rmse": 1.4078804498167088e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": 887.6069087944925
+      },
+      "avx2": {
+        "max_abs_error": 9.887087799143046e-06,
+        "rmse": 1.4078804498167088e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": 887.6069087944925
+      },
+      "deferred": {
+        "max_abs_error": 6.346832378767431e-06,
+        "rmse": 1.4453536134369467e-06,
+        "max_delta_scalar": 1.1444091796875e-05,
+        "checksum": 887.6069194078445
+      }
+    },
+    "synthetic-32768": {
+      "scalar": {
+        "max_abs_error": 9.88640749710612e-06,
+        "rmse": 1.3760016542000439e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": -398.3886345606297
+      },
+      "automatic": {
+        "max_abs_error": 9.88640749710612e-06,
+        "rmse": 1.3760016542000439e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": -398.3886345606297
+      },
+      "avx2": {
+        "max_abs_error": 9.88640749710612e-06,
+        "rmse": 1.3760016542000439e-06,
+        "max_delta_scalar": 0.0,
+        "checksum": -398.3886345606297
+      },
+      "deferred": {
+        "max_abs_error": 7.187336450442672e-06,
+        "rmse": 1.437436406488332e-06,
+        "max_delta_scalar": 1.33514404296875e-05,
+        "checksum": -398.38894656300545
+      }
+    },
+    "qwen-2048": {
+      "scalar": {
+        "max_abs_error": 7.669741535210051e-07,
+        "rmse": 1.0914021694180499e-07,
+        "max_delta_scalar": 0.0,
+        "checksum": -61.54581503546797
+      },
+      "automatic": {
+        "max_abs_error": 7.669741535210051e-07,
+        "rmse": 1.0914021694180499e-07,
+        "max_delta_scalar": 0.0,
+        "checksum": -61.54581503546797
+      },
+      "avx2": {
+        "max_abs_error": 7.669741535210051e-07,
+        "rmse": 1.0914021694180499e-07,
+        "max_delta_scalar": 0.0,
+        "checksum": -61.54581503546797
+      },
+      "deferred": {
+        "max_abs_error": 6.421262241929071e-07,
+        "rmse": 1.1764928105199713e-07,
+        "max_delta_scalar": 8.344650268554688e-07,
+        "checksum": -61.545816196128726
+      }
+    }
+  },
+  "weights": {
+    "tensor": "blk.0.attn_q.weight",
+    "model": "Qwen3-1.7B-Q8_0.gguf",
+    "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7"
+  },
+  "affinity": {
+    "group": 0,
+    "logical": 6,
+    "core": 6,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  }
+}
