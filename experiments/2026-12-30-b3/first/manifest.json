@@ -1,0 +1,456 @@
+{
+  "names": [
+    "msvc",
+    "clang",
+    "b2",
+    "abi",
+    "mixed1",
+    "mixed4",
+    "up_vnni",
+    "vnni4"
+  ],
+  "weights": {
+    "tensor": "blk.0.attn_q.weight",
+    "model": "Qwen3-1.7B-Q8_0.gguf",
+    "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7"
+  },
+  "seed": 20261230,
+  "affinity": {
+    "group": 0,
+    "logical": 6,
+    "core": 6,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  "checks": {
+    "synthetic-8": {
+      "msvc": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "clang": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "b2": {
+        "max_error": 3.3247697501792572e-06,
+        "checksum": -31.709319591522217,
+        "max_delta_msvc": 2.86102294921875e-06,
+        "different_rows": 8
+      },
+      "abi": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed1": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed4": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "up_vnni": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "vnni4": {
+        "max_error": 2.9117918529664166e-06,
+        "checksum": -31.709315419197083,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      }
+    },
+    "synthetic-128": {
+      "msvc": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "clang": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "b2": {
+        "max_error": 5.662059265887365e-06,
+        "checksum": 117.95574033260345,
+        "max_delta_msvc": 7.62939453125e-06,
+        "different_rows": 108
+      },
+      "abi": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed1": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed4": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "up_vnni": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "vnni4": {
+        "max_error": 4.973840987076983e-06,
+        "checksum": 117.95570111274719,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      }
+    },
+    "synthetic-2048": {
+      "msvc": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "clang": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "b2": {
+        "max_error": 6.346832378767431e-06,
+        "checksum": 887.6069194078445,
+        "max_delta_msvc": 7.62939453125e-06,
+        "different_rows": 1753
+      },
+      "abi": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed1": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed4": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "up_vnni": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "vnni4": {
+        "max_error": 6.152989953989163e-06,
+        "checksum": 887.6069493889809,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      }
+    },
+    "synthetic-32768": {
+      "msvc": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "clang": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "b2": {
+        "max_error": 7.187336450442672e-06,
+        "checksum": -398.38894656300545,
+        "max_delta_msvc": 9.5367431640625e-06,
+        "different_rows": 28177
+      },
+      "abi": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed1": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed4": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "up_vnni": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "vnni4": {
+        "max_error": 8.843623618304264e-06,
+        "checksum": -398.38862958550453,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      }
+    },
+    "qwen-2048": {
+      "msvc": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "clang": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "b2": {
+        "max_error": 6.421262241929071e-07,
+        "checksum": -61.545816196128726,
+        "max_delta_msvc": 1.0728836059570312e-06,
+        "different_rows": 1741
+      },
+      "abi": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed1": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "mixed4": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "up_vnni": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      },
+      "vnni4": {
+        "max_error": 6.782865966670215e-07,
+        "checksum": -61.545816261321306,
+        "max_delta_msvc": 0.0,
+        "different_rows": 0
+      }
+    }
+  },
+  "compiler": "clang version 22.1.1 (https://github.com/llvm/llvm-project fef02d48c08db859ef83f84232ed78bd9d1c323a)",
+  "numpy": "2.3.2",
+  "commands": [
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-DNDEBUG",
+      "-I../ggml/include",
+      "-I../ggml/src",
+      "-I../ggml/src/ggml-cpu",
+      "-c",
+      "-emit-llvm",
+      "../ggml/src/ggml-cpu/arch/x86/quants.c",
+      "-o",
+      "dot-all.bc"
+    ],
+    [
+      "llvm-extract",
+      "--func=ggml_vec_dot_q8_0_q8_0",
+      "--recursive",
+      "dot-all.bc",
+      "-o",
+      "dot.bc"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-c",
+      "dot.bc",
+      "-o",
+      "dot.obj"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-DNDEBUG",
+      "-I../ggml/include",
+      "-I../ggml/src",
+      "-I../ggml/src/ggml-cpu",
+      "-c",
+      "-mavxvnni",
+      "-Dggml_vec_dot_q8_0_q8_0=upstream_vnni",
+      "-emit-llvm",
+      "../ggml/src/ggml-cpu/arch/x86/quants.c",
+      "-o",
+      "up_vnni-all.bc"
+    ],
+    [
+      "llvm-extract",
+      "--func=upstream_vnni",
+      "--recursive",
+      "up_vnni-all.bc",
+      "-o",
+      "up_vnni.bc"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-mavxvnni",
+      "-c",
+      "up_vnni.bc",
+      "-o",
+      "up_vnni.obj"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-DNDEBUG",
+      "-I../ggml/include",
+      "-I../ggml/src",
+      "-I../ggml/src/ggml-cpu",
+      "-c",
+      "../course/b3/mixed.c",
+      "-o",
+      "mixed.obj"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-DNDEBUG",
+      "-I../ggml/include",
+      "-I../ggml/src",
+      "-I../ggml/src/ggml-cpu",
+      "-c",
+      "-mavxvnni",
+      "../course/b3/mixed.c",
+      "-o",
+      "vnni.obj"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-DNDEBUG",
+      "-I../ggml/include",
+      "-I../ggml/src",
+      "-I../ggml/src/ggml-cpu",
+      "-c",
+      "../course/simd/avx2.c",
+      "-o",
+      "avx2.obj"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-mavx2",
+      "-mf16c",
+      "-mfma",
+      "-ffp-contract=off",
+      "-std=c11",
+      "-DNDEBUG",
+      "-I../ggml/include",
+      "-I../ggml/src",
+      "-I../ggml/src/ggml-cpu",
+      "-c",
+      "../course/b3/compare.c",
+      "-o",
+      "compare.obj"
+    ],
+    [
+      "clang",
+      "-shared",
+      "-fuse-ld=lld",
+      "compare.obj",
+      "dot.obj",
+      "up_vnni.obj",
+      "avx2.obj",
+      "mixed.obj",
+      "vnni.obj",
+      "../build-course-cpu/ggml/src/Release/ggml-cpu.lib",
+      "-o",
+      "b3.dll"
+    ]
+  ],
+  "reverse": false,
+  "hashes": {
+    "ggml/src/ggml-cpu/arch/x86/quants.c": "a7489cbd8d72f54333bb3930e7d8e09de2acee067c6cdcafb9c019d934ee5f1b",
+    "course/b3_run.py": "0b899d1272e2c8fd0f35cbbf134a324bf3c112e2c8e8bb1077a21ecbf854d003",
+    "course/b_simd.py": "f86bb33217643e908d5a5f504718fc5836748e05f969be927a406d2f13845c92",
+    "course/b3/compare.c": "6e4e976732811aad02a2695ac2f4fa5f15abb737550327396e042db19e70772b",
+    "course/b3/mixed.c": "a182a123105617d77deb22995a5f63284f91641a83a40cc1f64258756608f9cc",
+    "course/simd/q8.h": "442214226665af0a8d26c01791a113f6929be71e4df6b4b800bbfa93afda36b0",
+    "course/simd/avx2.c": "bd130e2f3eff99347e8c0912cc090ddf1e0541b6ea5988cacae5994236766ce9",
+    "build-course-cpu/bin/Release/ggml-cpu.dll": "d6183089d47386f6bb7a95da4022041812c35a37d155bbe369cedb6a17a51e3d",
+    "build-course-cpu/bin/Release/ggml-base.dll": "c9b5c5399884b199e2dcda1b39800f9a813fe9dce1eeede76b474644dcc3715c"
+  }
+}

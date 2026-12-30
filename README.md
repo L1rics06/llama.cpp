@@ -13,6 +13,7 @@
 | [A4 原理](docs/a4-gpu.md) · [后端对照与显存记录](experiments/2026-12-30-a4/README.md) | 从一行点积理解 CUDA 线程、权重复用和逐步生成 |
 | [A5 实验与原理](experiments/2026-12-30-a5/README.md) · [离线交互页](experiments/2026-12-30-a5/quality/explore.html) | 打开本地 HTML，查看三种模型在每道题上的输出和候选概率 |
 | [B · C 与 AVX2 单核点积实验](experiments/2026-12-30-b-simd/README.md) | 对照编译器自动向量化和四行复用，查看原始计时与反汇编 |
+| [B3 · 与 llama.cpp 的 SIMD 对照](experiments/2026-12-30-b3/README.md) | 四行共享输入绝对值，对照同指令集的上游逐行点积 |
 | [交付安排](discussions/003-deadline.md) | 按 1 月 1 日晚倒排实验、复现和报告 |
 | [上游 llama.cpp](https://github.com/ggml-org/llama.cpp) | 推理框架、量化工具和基准实现 |
 | [当前两阶段计划](discussions/002-plan.md) | 阶段目标、首个实验和验收条件 |
