@@ -12,6 +12,7 @@ extern void ggml_vec_dot_q8_0_q8_0(int, float *, size_t, const void *, size_t,
 extern void course_dot(int, float *, size_t, const void *, size_t, const void *, size_t, int);
 extern void upstream_vnni(int, float *, size_t, const void *, size_t, const void *, size_t, int);
 matvec_fn mixed1, mixed4, vnni4;
+matvec_fn lut4, swap4, lut_v, swap_v;
 static int ready, has_vnni;
 
 __declspec(dllexport) int prepare(void) {
@@ -51,9 +52,11 @@ static void vnni_dot(const q8_block *w, const q8_block *x, float *y, int rows, i
 __declspec(dllexport) int run_q8(int variant, const q8_block *w, const q8_block *x,
                                  float *y, int rows, int blocks, int repeats) {
     static matvec_fn *const functions[] = {
-        msvc_dot, clang_dot, four_rows, course_abi, mixed1, mixed4, vnni_dot, vnni4
+        msvc_dot, clang_dot, four_rows, course_abi, mixed1, mixed4, vnni_dot, vnni4,
+        lut4, swap4, lut_v, swap_v
     };
-    if (!ready || (unsigned) variant >= 8 || (variant >= 6 && !has_vnni) ||
+    if (!ready || (unsigned) variant >= 12 ||
+        ((variant == 6 || variant == 7 || variant >= 10) && !has_vnni) ||
         rows <= 0 || blocks <= 0 || blocks > INT32_MAX/32 || rows > INT32_MAX/blocks ||
         repeats <= 0 || !x || !w || !y) return 0;
     matvec_fn *fn = functions[variant];

@@ -20,6 +20,8 @@ BIN = CPU / "bin/Release"
 QUANTS = ROOT / "ggml/src/ggml-cpu/arch/x86/quants.c"
 DOT = "ggml_vec_dot_q8_0_q8_0"
 NAMES = ("msvc", "clang", "b2", "abi", "mixed1", "mixed4", "up_vnni", "vnni4")
+ALL = NAMES + ("lut4", "swap4", "lut_v", "swap_v")
+FOCUS = ("msvc", "clang", "mixed4", "lut4", "swap4", "up_vnni", "lut_v", "swap_v")
 FLAGS = ["-O3", "-mavx2", "-mf16c", "-mfma", "-ffp-contract=off"]
 
 
@@ -50,15 +52,16 @@ def build():
 
 def disassemble(out):
     installed = CPU / "ggml/src/ggml-cpu.dir/Release/ggml-cpu/arch/x86/quants.c.obj"
-    for name, obj, symbol in zip(NAMES, [installed, "dot.obj", "avx2.obj", "mixed.obj", "mixed.obj",
-                                         "mixed.obj", "up_vnni.obj", "vnni.obj"],
+    for name, obj, symbol in zip(ALL, [installed, "dot.obj", "avx2.obj", "mixed.obj", "mixed.obj",
+                                      "mixed.obj", "up_vnni.obj", "vnni.obj",
+                                      "mixed.obj", "mixed.obj", "vnni.obj", "vnni.obj"],
                                  [DOT, DOT, "four_rows", "course_dot", "mixed1", "mixed4",
-                                  "upstream_vnni", "vnni4"]):
+                                  "upstream_vnni", "vnni4", "lut4", "swap4", "lut_v", "swap_v"]):
         listing = subprocess.check_output(["llvm-objdump", "-d", "--no-show-raw-insn",
                         "--x86-asm-syntax=intel", "--disassemble-symbols=" + symbol, obj],
                         cwd=BUILD, text=True)
         code = listing[listing.index(f"<{symbol}>:"):]
-        expected = "vpdpbusd" if name in ("up_vnni", "vnni4") else "vpmaddwd"
+        expected = "vpdpbusd" if name in ("up_vnni", "vnni4", "lut_v", "swap_v") else "vpmaddwd"
         if expected not in code:
             raise ValueError(f"{name}: expected {expected}")
         (out / f"{name}.asm").write_text(code.rstrip() + "\n", encoding="utf8")
@@ -90,7 +93,7 @@ def verify(run, names, w, x):
     results, checks = [], {}
     for i, name in enumerate(names):
         y = np.full(len(w), np.nan, np.float32)
-        if not run(i, *b.arguments(w, x, y), 1):
+        if not run(ALL.index(name), *b.arguments(w, x, y), 1):
             raise ValueError(name)
         error = np.abs(y - ref)
         if not np.all(error <= np.array(scale)*1e-5 + 1e-9):
@@ -112,8 +115,9 @@ def measure(run, names, w, x, outputs, case):
     args = b.arguments(w, x, y)
 
     def timed(i, count):
+        variant = ALL.index(names[i])
         start = perf_counter_ns()
-        ok = run(i, *args, count)
+        ok = run(variant, *args, count)
         elapsed = perf_counter_ns() - start
         if not ok or elapsed <= 0 or not np.array_equal(outputs[i], y):
             raise ValueError("Invalid timing")
@@ -138,6 +142,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=RUNS / "b3")
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--focus", action="store_true", help="Compare lookup and sign reuse")
     out_args = parser.parse_args()
     out = out_args.out
     out.mkdir(exist_ok=True, parents=True)
@@ -146,6 +151,8 @@ def main():
     commands = build()
     disassemble(out)
     run, names = library()
+    if out_args.focus:
+        names = FOCUS if len(names) == 8 else ("msvc", "clang", "mixed1", "mixed4", "lut4", "swap4")
     print("Kernels:", names, flush=True)
     wq, source = b.real_weights()
     x = b.synthetic((64,), b.SEED)
@@ -161,7 +168,7 @@ def main():
             outputs, checks[case] = verify(run, names, w, x)
             measurements = list(measure(run, names, w, x, outputs, case))
             raw.extend(measurements)
-            print(case, [round(np.median([s["ns_per_row"] for s in measurements if s["kernel"] == k]), 2)
+            print(case, [round(float(np.median([s["ns_per_row"] for s in measurements if s["kernel"] == k])), 2)
                          for k in names], flush=True)
     files = [QUANTS, Path(__file__), Path(b.__file__), *sorted((ROOT / "course/b3").glob("*.c")),
              b.SRC / "q8.h", b.SRC / "avx2.c", BIN / "ggml-cpu.dll", BIN / "ggml-base.dll"]
