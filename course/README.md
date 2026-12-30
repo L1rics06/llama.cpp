@@ -20,6 +20,10 @@ python course/read_weights.py 68990
 
 已完成 FP16、Q8_0 和 Q4_K_M 的转换、逐组编码核对和生成测试。见 [A2 复现步骤](A2.md)。A2 三份 GGUF 都在 `../local/models/a2/`，实验时请明确传入路径，避免混用 A1 下载的官方 Q8。
 
+## A3 · 量化与 CPU 线程数
+
+[A3 实验说明](A3.md)介绍 21 组配置、原始数据检查、内存读取和重排对照。准备好 A2 模型后，在本目录的上一级运行 `python course/a3_report.py --run`。脚本逐组保存 JSON，重新运行时可继续未完成的部分。最终按生成吞吐为每份模型推荐线程数。只分析已归档数据可省略 `--run` 并指定数据目录。
+
 ## 构建与测试
 
 在核心仓库根目录运行。需要 Python 3.11+、Git、CMake 和 Visual Studio 的 C++ 桌面开发工具（含 Windows SDK）。本机使用 VS 2026 和 CMake 4.2。VS 2022 可传入 `-Generator "Visual Studio 17 2022"`，切换生成器需使用新的构建目录。
