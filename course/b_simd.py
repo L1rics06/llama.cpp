@@ -1,4 +1,4 @@
-"""Build, verify and benchmark four single-threaded Windows x64 Q8 matvecs."""
+"""Build, verify and benchmark single-threaded Windows x64 Q8 matvecs."""
 
 import argparse
 from contextlib import contextmanager
@@ -23,7 +23,7 @@ SRC = ROOT / "course/simd"
 BUILD = ROOT / "build-course-simd"
 LIB = BUILD / "simd.dll"
 BLOCK = np.dtype([("scale", "<f2"), ("q", "i1", 32)])
-NAMES = ("scalar", "automatic", "avx2", "deferred")
+NAMES = ("scalar", "automatic", "avx2", "deferred", "broadcast", "four_rows")
 FLAGS = ["-O3", "-std=c11", "-mavx2", "-mf16c", "-ffp-contract=off", "-Wall", "-Wextra", "-Werror"]
 SEED = 20261230
 
@@ -59,7 +59,7 @@ def assembly():
         raise RuntimeError("Missing function in disassembly")
     if re.search(r"\b(v?p(mul|madd)\w+|ymm\d+)\b", code["scalar"]):
         raise RuntimeError("Unexpected SIMD in the reference loop")
-    for name in ("avx2", "deferred"):
+    for name in NAMES[2:]:
         if not all(op in code[name] for op in ("vpmovsxbw", "vpmaddwd", "ymm")):
             raise RuntimeError(f"Check SIMD instructions in {name}")
     return code
@@ -96,7 +96,7 @@ def test_integer(run):
         w["q"][2] = 0
         w["q"][3] = [-128, 127] * 16
         expected = (w["q"].astype(np.int64) * x["q"]).sum(axis=(1, 2))
-        for variant in range(4):
+        for variant in range(len(NAMES)):
             if not run(variant, *args, 1):
                 raise RuntimeError(NAMES[variant])
             np.testing.assert_array_equal(y, expected)
@@ -167,6 +167,8 @@ def verify(run, w, x):
             raise ValueError(f"Failed numerical check: {name}")
         if i in (1, 2):
             np.testing.assert_array_equal(y, outputs[0])
+        if i in (4, 5):
+            np.testing.assert_array_equal(y, outputs[3])
         outputs.append(y)
         checks[name] = dict(max_abs_error=float(error.max()), rmse=float(np.sqrt(np.mean(error**2))),
                             max_delta_scalar=float(np.max(np.abs(y - outputs[0]))),
@@ -187,15 +189,15 @@ def measure(run, case, w, x, outputs):
         return elapsed
 
     counts = []
-    for i in range(4):
+    for i in range(len(NAMES)):
         count = 1
         while (elapsed := timed(i, count)) < 8_000_000:
             count *= 2
         counts.append(max(1, round(count * 50_000_000 / elapsed)))
-    # Counterbalanced order. Each kernel occupies every position three times.
+    # Counterbalanced order. Each kernel occupies every position twice.
     for trial in range(12):
-        for position, offset in enumerate((0, 1, 3, 2)):
-            i = (offset + trial) % 4
+        for position, offset in enumerate((0, 1, 5, 2, 4, 3)):
+            i = (offset + trial) % len(NAMES)
             timed(i, 1)
             count = counts[i]
             elapsed = timed(i, count)
@@ -243,6 +245,8 @@ def main():
         (out / (name + ".asm")).write_text(body + "\n", encoding="ascii")
     run = library()
     test_integer(run)
+    for n in (1, 2, 3, 5, 6, 7):
+        verify(run, synthetic((n, 5), SEED + n), synthetic((5,), SEED))
     info = dict(compiler=subprocess.check_output(["clang", "--version"], text=True).splitlines()[0],
                 cpu=platform.processor(), numpy=np.__version__, flags=FLAGS, objects=variants, seed=SEED,
                 sources={p.name: digest(p) for p in [Path(__file__), *sorted(SRC.glob("*.[ch]"))]},

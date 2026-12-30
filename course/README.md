@@ -32,6 +32,10 @@ python course/read_weights.py 68990
 
 用 [A5 复现实验](A5.md)的固定题目比较工具调用、整数计算、逻辑选择和首个分歧 token。已下载资料仓库时，直接用浏览器打开 `../materials/experiments/2026-12-30-a5/quality/explore.html`，无需模型和网络。
 
+## B · 单核 SIMD 实验
+
+先读 [B 实验说明](B.md)。在本机运行 `python course/b_simd.py --out ../local/runs/b-new`，对照普通 C、编译器自动向量化及手写 AVX2 的单核 Q8 矩阵向量乘法。包含实际权重和固定种子的合成输入。无需模型时可追加 `--synthetic-only`。
+
 ## 构建与测试
 
 在核心仓库根目录运行。需要 Python 3.11+、Git、CMake 和 Visual Studio 的 C++ 桌面开发工具（含 Windows SDK）。本机使用 VS 2026 和 CMake 4.2。VS 2022 可传入 `-Generator "Visual Studio 17 2022"`，切换生成器需使用新的构建目录。

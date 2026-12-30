@@ -50,3 +50,45 @@ void deferred(const q8_block *w, const q8_block *x, float *y, int rows, int bloc
         y[r] = reduce_f32(sums);
     }
 }
+
+// Broadcast the raw half first. No lane depends on the previous float accumulator.
+static inline __m256 scale8(const q8_block *a) {
+    return _mm256_cvtph_ps(_mm_set1_epi16((short) a->scale));
+}
+
+static inline __m256 scaled_parts(const q8_block *a, const q8_block *x, __m256 sx) {
+    __m256 parts = _mm256_cvtepi32_ps(partial32(a->q, x->q));
+    return _mm256_mul_ps(parts, _mm256_mul_ps(scale8(a), sx));
+}
+
+void broadcast(const q8_block *w, const q8_block *x, float *y, int rows, int blocks) {
+    for (int r = 0; r < rows; ++r) {
+        __m256 sums = _mm256_setzero_ps();
+        for (int b = 0; b < blocks; ++b) {
+            const q8_block *a = &w[r * blocks + b];
+            sums = _mm256_add_ps(sums, scaled_parts(a, &x[b], scale8(&x[b])));
+        }
+        y[r] = reduce_f32(sums);
+    }
+}
+
+// Reuse the same input block across four independent output rows.
+void four_rows(const q8_block *w, const q8_block *x, float *y, int rows, int blocks) {
+    int r = 0;
+    for (; r <= rows - 4; r += 4) {
+        __m256 s0 = _mm256_setzero_ps(), s1 = s0, s2 = s0, s3 = s0;
+        for (int b = 0; b < blocks; ++b) {
+            const q8_block *a = &w[r * blocks + b];
+            __m256 sx = scale8(&x[b]);
+            s0 = _mm256_add_ps(s0, scaled_parts(a,              &x[b], sx));
+            s1 = _mm256_add_ps(s1, scaled_parts(a + blocks,     &x[b], sx));
+            s2 = _mm256_add_ps(s2, scaled_parts(a + 2 * blocks, &x[b], sx));
+            s3 = _mm256_add_ps(s3, scaled_parts(a + 3 * blocks, &x[b], sx));
+        }
+        y[r]     = reduce_f32(s0);
+        y[r + 1] = reduce_f32(s1);
+        y[r + 2] = reduce_f32(s2);
+        y[r + 3] = reduce_f32(s3);
+    }
+    if (r < rows) broadcast(w + r * blocks, x, y + r, rows - r, blocks);
+}

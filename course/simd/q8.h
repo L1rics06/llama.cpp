@@ -14,4 +14,4 @@ static inline float scale_product(const q8_block *a, const q8_block *b) {
 }
 
 typedef void matvec_fn(const q8_block *, const q8_block *, float *, int, int);
-matvec_fn scalar, automatic, avx2, deferred;
+matvec_fn scalar, automatic, avx2, deferred, broadcast, four_rows;
