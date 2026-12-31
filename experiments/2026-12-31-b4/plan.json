@@ -1,0 +1,27 @@
+{
+  "model": "Qwen3-1.7B-Q8_0.gguf",
+  "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7",
+  "modes": [
+    "off",
+    "avx2",
+    "vnni"
+  ],
+  "question": "\u8bf7\u7528\u4e24\u53e5\u8bdd\u8bf4\u660e\uff0cCPU \u7f13\u5b58\u4e3a\u4ec0\u4e48\u80fd\u52a0\u5feb\u7a0b\u5e8f\u8fd0\u884c\uff1f",
+  "binaries": {
+    "ggml-base.dll": "c9b5c5399884b199e2dcda1b39800f9a813fe9dce1eeede76b474644dcc3715c",
+    "ggml-cpu.dll": "cbac187b08f2fc37ab1ff6ecff5a415cd21dab911f7aa8d002b2ab5648b7930a",
+    "ggml.dll": "6691af6db31361b82c7333bcb67ffe3b14591736286187e269d9f501ad10f47e",
+    "llama-bench-impl.dll": "227508500d7d2b4298571e6fe09196070ebd853918fafee6be46cd82c41bc795",
+    "llama-bench.exe": "a231f64862efea98907629ecfdfbd88e1a283d8576016ece5c20541ea7f4ff48",
+    "llama-common.dll": "d14cbf8fc50330766cc03dcbc11c39cfe9c31faae51f9951bee744a05ce667af",
+    "llama.dll": "b5c03058682d5913513c91a551eba6e410217b9e6a8fc06b6e3daafb8193dbdf",
+    "qwen-step.exe": "b802f4eff4a7f4582bbc7f1ba4fe0f665a1ebd7a0449618cb94586fa27b7d27b"
+  },
+  "sources": {
+    "course/b4.h": "1bfe2d341a2c1d367833daafef5c1624846258524f49ab7707ef865c0ea64241",
+    "course/b4_run.py": "77dc4191ef81e731842da2748c5c614d0b9a4c4b59f3c6ccf76e274d32abdc1e",
+    "course/build-b4.ps1": "d26291557303d3a7b209c7dedc0ea972b8de5caf202334106acbfdc5c16ded52",
+    "ggml/src/ggml-cpu/ggml-cpu.c": "ca011511d2277ed0634e2dd9309365d707beb35f2b759fd273cc3fe5e23e32db",
+    "ggml/src/ggml-cpu/CMakeLists.txt": "095ac882bbc75d33cb8c2cb7a536b1f39ef41349d4baedb786658f6b08f740d3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "group": 0,
+  "logical": 6,
+  "core": 6,
+  "cache": 0,
+  "numa": 0,
+  "level": 1
+}
