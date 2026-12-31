@@ -15,12 +15,13 @@ from bench import ROOT, RUNS
 LOCAL = ROOT.parent / "local"
 DIRS = {"base": LOCAL / "b5-base", "patch": LOCAL / "b5-build/bin/Release"}
 REV = "4a1463166047b40dcb533ef91d66d15a485e9f75"
-MODELS = ("base", "patch", "patch", "base")
+ORDER = ("base", "patch", "patch", "base")
+REVERSED = ("patch", "base", "base", "patch")
 
 
-def bench(out, model, threads, reverse, mask=None):
+def bench(out, model, threads, reverse, mask=None, control=False):
     length, count = (64, 3) if mask or reverse else (32, 2)
-    sequence = ("patch", "base", "base", "patch") if reverse else MODELS
+    sequence = REVERSED if reverse or control else ORDER
     for i, variant in enumerate(sequence, 1):
         file = out / f"t{threads}-{i}-{variant}.json"
         flags = ["-m", model, "-ngl", "0", "-t", str(threads), "-p", "0",
@@ -55,9 +56,10 @@ def ppl(out, model):
 
 
 def report(out):
-    reverse = json.loads((out / "plan.json").read_bytes()).get("reverse", False)
-    sequence = ("patch", "base", "base", "patch") if reverse else MODELS
-    for t in (1, 14):
+    plan = json.loads((out / "plan.json").read_bytes())
+    reverse, control = plan.get("reverse", False), plan.get("control", False)
+    sequence = REVERSED if reverse or control else ORDER
+    for t in ((14,) if control else (1, 14)):
         rates = {"base": [], "patch": []}
         for i, name in enumerate(sequence, 1):
             row, = json.loads((out / f"t{t}-{i}-{name}.json").read_bytes())
@@ -69,7 +71,7 @@ def report(out):
         for name, values in rates.items():
             print(t, name, mean(values), stdev(values))
         print("change %", (mean(rates["patch"])/mean(rates["base"])-1)*100)
-    if reverse:
+    if reverse or control:
         return
     results = []
     for mode in DIRS:
@@ -80,7 +82,7 @@ def report(out):
         raise ValueError("Review perplexity difference")
 
 
-def main(out, reverse):
+def main(out, reverse, control):
     out.mkdir(parents=True, exist_ok=True)
     info = json.loads((BASE / "models.json").read_bytes())["Q8_0"]
     model = info["name"]
@@ -95,13 +97,16 @@ def main(out, reverse):
         plan = dict(base=REV, model=model, sha256=info["sha256"], binaries=hashes, processor=cpu)
         if reverse:
             plan["reverse"] = True
+        if control:
+            plan["control"] = True
         path = out / "plan.json"
         if path.exists() and json.loads(path.read_bytes()) != plan:
             raise ValueError("Choose a fresh output folder")
         save(path, plan)
-        bench(out, model, 1, reverse, 1 << cpu["logical"])
-    bench(out, model, 14, reverse)
-    if not reverse:
+        if not control:
+            bench(out, model, 1, reverse, 1 << cpu["logical"])
+    bench(out, model, 14, reverse, control=control)
+    if not reverse and not control:
         with performance_core():
             ppl(out, model)
 
@@ -110,8 +115,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=RUNS / "b5")
     parser.add_argument("--report-only", action="store_true")
-    parser.add_argument("--reverse", action="store_true", help="Reverse order and use tg64 for both thread counts")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--reverse", action="store_true", help="Reverse order and use tg64 for both thread counts")
+    group.add_argument("--control", action="store_true", help="Reverse order, 14 threads, tg32 only")
     options = parser.parse_args()
     if not options.report_only:
-        main(options.out, options.reverse)
+        main(options.out, options.reverse, options.control)
     report(options.out)
