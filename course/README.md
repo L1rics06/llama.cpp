@@ -36,6 +36,8 @@ python course/read_weights.py 68990
 
 [B3 和 llama.cpp 的逐行点积对照](B3.md)使用实际部署的 ggml 回调和同编译器的上游函数，测试四行共享输入绝对值的 AVX2 与 AVX-VNNI 实现。
 
+[B4 整模型对照](B4.md)将四行优化接入可切换的 ggml CPU 后端，核对真实激活下的浮点结果、生成 token 和吞吐。
+
 先读 [B 实验说明](B.md)。在本机运行 `python course/b_simd.py --out ../local/runs/b-new`，对照普通 C、编译器自动向量化及手写 AVX2 的单核 Q8 矩阵向量乘法。包含实际权重和固定种子的合成输入。无需模型时可追加 `--synthetic-only`。
 
 ## 构建与测试

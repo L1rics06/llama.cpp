@@ -25,6 +25,9 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
     endif()
 
     ggml_add_backend_library(${GGML_CPU_NAME})
+    if (GGML_COURSE_B4)
+        target_compile_definitions(${GGML_CPU_NAME} PRIVATE GGML_COURSE_B4)
+    endif()
 
     list (APPEND GGML_CPU_SOURCES
         ggml-cpu/ggml-cpu.c

@@ -1199,6 +1199,10 @@ static inline void ggml_deinterleave_f32(
 
 // ggml_compute_forward_mul_mat
 
+#ifdef GGML_COURSE_B4
+#include "../../../course/b4.h"
+#endif
+
 static void ggml_compute_forward_mul_mat_one_chunk(
     const struct ggml_compute_params * params,
     struct ggml_tensor * dst,
@@ -1284,6 +1288,14 @@ static void ggml_compute_forward_mul_mat_one_chunk(
                 //    vec_dot(ne00, &dst_col[ir0], src0_row + ir0*nb01, src1_col);
                 //}
 
+#ifdef GGML_COURSE_B4
+                if ((b4_mode != B4_OFF || b4_check) && !params->use_ref && type == GGML_TYPE_Q8_0 &&
+                        vec_dot_type == GGML_TYPE_Q8_0 && num_rows_per_vec_dot == 1 && ne11 == 1 &&
+                        ne00 <= INT_MAX && ne00 % QK8_0 == 0 && nb01 == row_size && dst->type == GGML_TYPE_F32) {
+                    b4_tile((int) ne00, (int) (MIN(iir0 + blck_0_split, ir0_end_split) - iir0),
+                            src0_row + iir0 * nb01, src1_col, tmp, vec_dot);
+                } else
+#endif
                 for (int64_t ir0 = iir0; ir0 < iir0 + blck_0_split && ir0 < ir0_end_split; ++ir0) {
                     vec_dot(ne00, &tmp[(ir0 - iir0) * num_rows_per_vec_dot], (num_rows_per_vec_dot > 1 ? 16 : 0), src0_row + ir0 * nb01, (num_rows_per_vec_dot > 1 ? nb01 * nr0_split : 0), src1_col, (num_rows_per_vec_dot > 1 ? src1_col_stride : 0), num_rows_per_vec_dot);
                 }
@@ -4137,6 +4149,9 @@ void ggml_cpu_init(void) {
 #endif
 
         {
+#ifdef GGML_COURSE_B4
+            b4_init();
+#endif
             const char * env = getenv("GGML_CPU_DISABLE_FUSION");
             ggml_cpu_disable_fusion = (env != NULL && atoi(env) == 1);
         }
