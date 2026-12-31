@@ -1,0 +1,42 @@
+{
+  "base": "4a1463166047b40dcb533ef91d66d15a485e9f75",
+  "model": "Qwen3-1.7B-Q8_0.gguf",
+  "sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7",
+  "binaries": {
+    "base": {
+      "ggml-base.dll": "b8cfee708277c1e28e61cd5e6787e150677f4ab85d6d50e2111f233c728906e7",
+      "ggml-cpu.dll": "050d08f3bfc1341e80cb7f1fec2bec7a73f10a3d05ba64e37b13379dc3a53fde",
+      "ggml.dll": "51c817c891115e28c2e073de321266395fa3add772b30e5329e19ee31fddd7e2",
+      "llama-bench-impl.dll": "25a955b490db9eec8f40ca42264e0dc378f6752963b6dc345718277263e7d789",
+      "llama-bench.exe": "39cd2737e7eff3568001677544fdebf6d661484ebccaed67a22584a961dae978",
+      "llama-common.dll": "f1d82f7ecbea44e98d054e959ed17390ec0d681f231655d88571048fcdddc7fe",
+      "llama-perplexity-impl.dll": "1601c0eddac5b0647d34d421acd10d79a6d3a65582e4dc9bab4e4fc54f621931",
+      "llama-perplexity.exe": "bd56fc5bdd27885ed3571fe192cd74b5ffb1fa6bed4a552249e7d82747b453e1",
+      "llama.dll": "b2fce85d9360de295cfdc832916e650b0cddf61c210cf613ceea316ce5e1b783",
+      "test-backend-ops.exe": "a9a904eb1c29201dc0bbe9f22e05b5675f35206421bda76d5cbe992b95edca4a",
+      "test-quantize-fns.exe": "4e2bfa776b5c1297e76ad4092be028adfe2aaadc5f4265814cd3a23f5f608817"
+    },
+    "patch": {
+      "ggml-base.dll": "b8cfee708277c1e28e61cd5e6787e150677f4ab85d6d50e2111f233c728906e7",
+      "ggml-cpu.dll": "1771823df5bede0ce74d3cf346b9f636a54c060263ee25443bc5e1cba6064d88",
+      "ggml.dll": "51c817c891115e28c2e073de321266395fa3add772b30e5329e19ee31fddd7e2",
+      "llama-bench-impl.dll": "25a955b490db9eec8f40ca42264e0dc378f6752963b6dc345718277263e7d789",
+      "llama-bench.exe": "39cd2737e7eff3568001677544fdebf6d661484ebccaed67a22584a961dae978",
+      "llama-common.dll": "f1d82f7ecbea44e98d054e959ed17390ec0d681f231655d88571048fcdddc7fe",
+      "llama-perplexity-impl.dll": "1601c0eddac5b0647d34d421acd10d79a6d3a65582e4dc9bab4e4fc54f621931",
+      "llama-perplexity.exe": "bd56fc5bdd27885ed3571fe192cd74b5ffb1fa6bed4a552249e7d82747b453e1",
+      "llama.dll": "b2fce85d9360de295cfdc832916e650b0cddf61c210cf613ceea316ce5e1b783",
+      "test-backend-ops.exe": "a9a904eb1c29201dc0bbe9f22e05b5675f35206421bda76d5cbe992b95edca4a",
+      "test-quantize-fns.exe": "4e2bfa776b5c1297e76ad4092be028adfe2aaadc5f4265814cd3a23f5f608817"
+    }
+  },
+  "processor": {
+    "group": 0,
+    "logical": 6,
+    "core": 6,
+    "cache": 0,
+    "numa": 0,
+    "level": 1
+  },
+  "reverse": true
+}

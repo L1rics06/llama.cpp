@@ -15,6 +15,7 @@
 | [B · C 与 AVX2 单核点积实验](experiments/2026-12-30-b-simd/README.md) | 对照编译器自动向量化和四行复用，查看原始计时与反汇编 |
 | [B3 · 与 llama.cpp 的 SIMD 对照](experiments/2026-12-30-b3/README.md) | 四行共享输入绝对值，对照同指令集的上游逐行点积 |
 | [B4 · 整模型推理优化](experiments/2026-12-31-b4/README.md) | 接入 ggml，核对输出，比较固定性能核和 14 线程下的生成吞吐 |
+| [B5 · 上游候选改动](experiments/2026-12-31-b5/README.md) · [PR 流程](docs/b5-pr.md) | 单线程 AVX-VNNI 同配置对照与提交前检查 |
 | [交付安排](discussions/003-deadline.md) | 按 1 月 1 日晚倒排实验、复现和报告 |
 | [上游 llama.cpp](https://github.com/ggml-org/llama.cpp) | 推理框架、量化工具和基准实现 |
 | [当前两阶段计划](discussions/002-plan.md) | 阶段目标、首个实验和验收条件 |
