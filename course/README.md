@@ -38,6 +38,8 @@ python course/read_weights.py 68990
 
 [B4 整模型对照](B4.md)将四行优化接入可切换的 ggml CPU 后端，核对真实激活下的浮点结果、生成 token 和吞吐。
 
+[B5 上游候选改动](B5.md)独立构建同指令集的基线和候选版，检查后端正确性并复测单线程生成。
+
 先读 [B 实验说明](B.md)。在本机运行 `python course/b_simd.py --out ../local/runs/b-new`，对照普通 C、编译器自动向量化及手写 AVX2 的单核 Q8 矩阵向量乘法。包含实际权重和固定种子的合成输入。无需模型时可追加 `--synthetic-only`。
 
 ## 构建与测试
