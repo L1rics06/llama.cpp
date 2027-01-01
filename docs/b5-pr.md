@@ -27,7 +27,14 @@ git diff upstream/master...HEAD
 ```
 
 4. 读懂代码的三个问题。为什么能把符号转到权重上？为什么 −128 不能直接取反？四行组失败后，哪一行开始由原函数接手？能结合汇编和反例解释，再准备公开提交。
-5. 用[复现说明](https://github.com/L1rics06/llama.cpp/blob/course/qwen-inference/course/B5.md)和[验证记录](../experiments/2026-12-31-b5/README.md)核查数字、测试范围及限制。完成本地 CI，核实多线程性能变化，再决定是否发起审查。
+5. 用[复现说明](https://github.com/L1rics06/llama.cpp/blob/course/qwen-inference/course/B5.md)和[验证记录](../experiments/2026-12-31-b5/README.md)核查数字、范围和限制。2027-01-01 对 master 9965d267d 模拟合并无冲突。实测基线仍是 4a1463166，候选 df220ea96。
+
+## 已核查的实测记录
+
+- i7-13650HX，MSVC Release，双方 AVX-VNNI，Qwen3-1.7B Q8_0，逻辑处理器 6。单线程 tg64 每版 6 个样本，10.32 ± 0.10 到 11.30 ± 0.26 token/s，+9.47%。14 线程 tg32 两轮 +4.10% 和 −0.92%，多线程不走补丁。[原始计时](../experiments/2026-12-31-b5/v2/)及[反序对照](../experiments/2026-12-31-b5/v2-control/)。
+- [WikiText-2 raw v1](../experiments/2026-12-31-b5/wiki/) 两块共 1,022 个预测位置，单线程、微批次 1，两版均为 12.1440 ± 1.30709。仅压缩预测文件按字节校验。
+- [本机 CPU CI](../experiments/2026-12-31-b5/ci/) 19 项主测试、30,503 项 CPU 算子、5 项模型测试通过。明确说明警告设置和最后一步单独复跑。上游托管检查尚未触发。引用 [CUDA 14 项子集](../experiments/2026-12-31-b5/cuda.txt)时保留测试过滤条件。
+- 若使用 Codex 辅助的公开文字，按上游要求在末尾附上 `_Written with Codex_`。本人核对代码与报告后再确认模板中的贡献条款。
 
 ## 在 GitHub 准备页面
 

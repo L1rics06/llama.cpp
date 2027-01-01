@@ -1,0 +1,44 @@
+{
+  "dataset": "https://huggingface.co/datasets/ggml-org/ci/resolve/927b3642933080f1b0e811e2f916e14c292992f9/wikitext-2-raw-v1.zip",
+  "zip_sha256": "ef7edb566e3e2b2d31b29c1fdb0c89a4cc683597484c3dc2517919c615435a11",
+  "test_sha256": "173c87a53759e0201f33e0ccf978e510c2042d7f2cb78229d9a50d79b9e7dd08",
+  "model_sha256": "1d992175558bef4725113e50d270bee7777784ca174eb66662d311a5ef6694b7",
+  "arguments": [
+    "-m",
+    "Qwen3-1.7B-Q8_0.gguf",
+    "-ngl",
+    "0",
+    "-t",
+    "1",
+    "-tb",
+    "1",
+    "-c",
+    "1024",
+    "-b",
+    "512",
+    "-ub",
+    "1",
+    "--chunks",
+    "2"
+  ],
+  "results": {
+    "base": {
+      "ppl": 12.144,
+      "uncertainty": 1.30709,
+      "kld_sha256": "bb287efe0fe323a74ce3e2f7402e0a35fccdfc21a6bac269e03de5b6ca23a6d6",
+      "kld_bytes": 310573572,
+      "backend": "050d08f3bfc1341e80cb7f1fec2bec7a73f10a3d05ba64e37b13379dc3a53fde",
+      "scored": 1022,
+      "vocab": 151936
+    },
+    "patch": {
+      "ppl": 12.144,
+      "uncertainty": 1.30709,
+      "kld_sha256": "bb287efe0fe323a74ce3e2f7402e0a35fccdfc21a6bac269e03de5b6ca23a6d6",
+      "kld_bytes": 310573572,
+      "backend": "bc7bc00dfe44c03af6b107d6eacede2eae227e8102336dd597083a589eeef81b",
+      "scored": 1022,
+      "vocab": 151936
+    }
+  }
+}

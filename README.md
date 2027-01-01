@@ -1,6 +1,8 @@
 # Qwen 小模型的本机推理实验
 
-计算机组成与体系结构课程项目 · 先完成推理调优工具，再开展 C 与 AVX2 实验
+计算机组成与体系结构课程项目　[六页报告 PDF](report/Qwen3.pdf) · [代码与复现](https://github.com/L1rics06/llama.cpp/tree/course/qwen-inference/course) · [候选补丁](https://github.com/L1rics06/llama.cpp/tree/perf/q8-single-thread)
+
+**单线程 SIMD 优化**　在同一性能核、同一指令集和同一份 Q8_0 权重下，生成吞吐由 10.32 提高到 11.30 token/s，增幅为 9.47%。[WikiText-2 两块对照和本机 CI](experiments/2026-12-31-b5/README.md)附预测记录、测试范围和复跑说明。
 
 **Qwen3-1.7B 在笔记本上能跑多快？** [A3 线程扫描](experiments/2026-12-30-a3/README.md)选择默认 14 线程。[A4 同版本 CPU 与 CUDA 对照](experiments/2026-12-30-a4/README.md)中，Q4_K_M 在 RTX 4060 Laptop GPU 上生成 163.58 token/s，约为同格式 CPU 的 4.46 倍，约为 GPU 上 Q8_0 的 1.53 倍。[A5 检查](experiments/2026-12-30-a5/README.md)中，Q4_K_M 完整答对 12/20 道模拟工具调用，Q8_0 为 13/20。
 
@@ -22,7 +24,7 @@
 | [第一次选题讨论](discussions/001-topic.md) | 早期备选方案，后续安排以两阶段计划为准 |
 | [从 Agent 到 CPU](docs/inference.md) | 推理分阶段、量化和内存带宽 |
 | [实验设计](experiments/README.md) · [环境](experiments/environment.md) | 基线、指标、复现条件 |
-| [来源记录](sources/README.md) · [报告提纲](report/README.md) · [答辩](slides/README.md) | 来源、许可、报告与演示 |
+| [来源记录](sources/README.md) · [报告及生成方法](report/README.md) · [答辩](slides/README.md) | 来源、许可、报告与演示 |
 
 ## 在 Windows 打开项目
 

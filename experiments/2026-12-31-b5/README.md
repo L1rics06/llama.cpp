@@ -1,6 +1,6 @@
 # B5 · 原始 Q8_0 布局的单线程 AVX-VNNI 优化
 
-[候选分支](https://github.com/L1rics06/llama.cpp/tree/perf/q8-single-thread)已推至个人 fork。尚未向上游发起 PR。[提交流程与准备清单](../../docs/b5-pr.md) · [复现实验](https://github.com/L1rics06/llama.cpp/blob/53a645f419f42795e667d74007e84635966cc887/course/B5.md) · [全部数据汇总](summary.csv)
+[候选分支](https://github.com/L1rics06/llama.cpp/tree/perf/q8-single-thread)已推至个人 fork。尚未向上游发起 PR。[提交流程与准备清单](../../docs/b5-pr.md) · [复现实验](https://github.com/L1rics06/llama.cpp/blob/81c0f56363f1c3b0ad51e2e47a408af0824e5e3f/course/B5.md) · [全部数据汇总](summary.csv)
 
 ## 这次比较的是什么
 
@@ -24,9 +24,10 @@
 
 [第一版 b48495b1d](https://github.com/L1rics06/llama.cpp/commit/b48495b1ddf3a0d9a7fd6c791d54ec9684f553b4)在多线程共用的内层循环增加分支。[初测](v1/)与[反序 tg64](v1-reverse/)中，单线程分别提高 9.73% 和 11.26%。14 线程 tg32 初测下降 3.49%，[同长度反序](v1-control/)下降 5.76%，另一组 tg64 提高 5.60%。初测期间有后台环境准备工作，无法隔离其影响。为减少共享路径的开销风险，第二版将入口移到分块前。两版结果单独保存。
 
-## 正确性和未完成项
+## 正确性和本机 CI
 
 - [CPU 14/14](cpu.txt) 和 [CUDA 14/14](cuda.txt) 分别通过 test-backend-ops 的 Q8_0 × F32 单列子集，含 20～23 行的四个新用例。CPU 被测后端配置为 1 线程，对照 CPU 参考实现。CUDA 使用 A4 的 b13792 插件和 RTX 4060 Laptop GPU，CUDA 路径本身未改动。[量化测试](quant.txt)退出码 0。
 - Clang 提取候选函数后完成 4096 个精确点积与 1120 个 −128 边界校验，共 5216 项。边界测试要求返回 false 且未改写输出，保留原有回调的数值语义。
-- [基线 PPL](v2/ppl-base.txt) 与 [候选 PPL](v2/ppl-patch.txt) 均为 6.5397 ± 2.31984。WikiText 下载超时，改用上游固定提交的 README 前两个 64 token 块，微批次为 1。该结果仅为小样本回归检查。
-- Git Bash 的上游 ci/run.sh 在配置 Windows 环境后通过了虚拟环境初始化，随后缺少 GNU wget 命令行工具，完整 CI 未通过。还需补足标准语料、更多模型及不同硬件的验证。未在上游创建 issue、PR 或评论。
+- 早期 README 两块 64 token 冒烟测试的[基线](v2/ppl-base.txt)与[候选](v2/ppl-patch.txt)均为 6.5397 ± 2.31984。
+- WikiText-2 raw v1 前两块，单线程、微批次 1，Qwen3-1.7B Q8_0 的[基线](wiki/base.txt)与[候选](wiki/patch.txt)均为 **12.1440 ± 1.30709**。1,022 个预测位置的压缩文件均为 310,573,572 字节，[SHA-256 相同](wiki/wiki.json)。仅说明样本内在保存精度下吻合。[复现代码及版本](https://github.com/L1rics06/llama.cpp/blob/81c0f56363f1c3b0ad51e2e47a408af0824e5e3f/course/b5_wiki.py)。
+- [本机 CI](ci/README.md) 主测试 19/19，CPU 算子 30,503/30,503。整趟最后缺外部 time 命令，恢复环境后单独复跑模型组 5/5。未运行上游托管 CI，未向上游发布 PR。

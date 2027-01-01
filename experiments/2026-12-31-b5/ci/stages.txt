@@ -1,0 +1,38 @@
++ gg_run_ctest_release
++ cur=0
++ gg_run_test_backend_ops
+  30503/30503 tests passed
+1/1 backends passed
++ cur=0
++ gg_run_test_llama_archs_tensor_split
++ cur=0
++ gg_run_embd_bge_small
++ cur=0
++ gg_run_rerank_tiny
+  - rerank score 0 @ 0.023 OK
+  - rerank score 1 @ 0.025 OK
+  - rerank score 2 @ 0.218 OK
++ cur=0
++ gg_run_test_scripts
++ cur=0
++ gg_run_qwen3_0_6b
+  - q8_0 @ 9.4367 OK
+  - q4_0 @ 10.6562 OK
+  - q4_1 @ 10.5861 OK
+  - q5_0 @ 9.8509 OK
+  - q5_1 @ 9.7956 OK
+  - q3_k @ 11.9727 OK
+  - q4_k @ 9.8050 OK
+  - q5_k @ 9.6408 OK
+  - q6_k @ 9.5211 OK
+  - f16 @ 9.4168 OK
+  - bf16 @ 9.4188 OK
++ cur=0
++ gg_run_ctest_with_model_release
+./ci/run.sh: line 314: time: command not found
++ cur=127
+
+Rerun of last stage only (Bash time function, verified model cache):
++ gg_run_ctest_with_model_release
+100% tests passed, 0 tests failed out of 5
++ cur=0

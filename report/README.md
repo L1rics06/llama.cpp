@@ -1,4 +1,16 @@
-# 项目报告写作提纲
+# Qwen3 量化与 SIMD 推理优化
+
+[公开报告 PDF，6 页](Qwen3.pdf) · [Word 生成脚本](build.py) · [原始实验记录](../experiments/) · [数据来源](../sources/)
+
+按课程 Word 模板生成。正文所列数值为上述归档的固定快照，图 1 从 A4 的 summary.csv 重绘。公开版隐去姓名和学号。上游 PR 状态以报告生成时为准。
+
+## 本地重建
+
+需要 Python、python-docx、matplotlib、微软雅黑字体和课程提供的 Word 模板。将原件放在工作区 local/course/项目报告模板.docx，从工作区根目录运行 `python materials/report/build.py`，用 Word 打开 local/submit/public.docx 导出 PDF。
+
+个人提交版由 `python materials/report/build.py --private` 生成，另需在 local/submit/private.json 填写 name、id 和 number 三个字符串字段。输出 report.docx 和 xuexitong.txt 仅供本人提交，不纳入 Git。编辑后需重新导出 PDF。
+
+## 章节与核查要点
 
 按课程模板整理，以下是写作清单。Word 或 LaTeX 原件在本机 `local/course/`。学习通信息模板将报告标注为必交，LaTeX 注释写选交，按评分截图与学习通模板准备 PDF。
 

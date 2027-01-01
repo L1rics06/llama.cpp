@@ -1,0 +1,54 @@
++ ctest -C Release --output-on-failure -L main
+Test project <workspace>/local/b5ci/build-ci-release
+      Start 16: test-generate-models
+      Start 17: test-generate-speculative-target
+      Start 30: test-download-model
+ 1/19 Test #17: test-generate-speculative-target ......   Passed    0.32 sec
+      Start 18: test-speculative-rejection-sampling
+ 2/19 Test #18: test-speculative-rejection-sampling ...   Passed    0.08 sec
+      Start 36: test-backend-ops-groups
+ 3/19 Test #36: test-backend-ops-groups ...............   Passed    1.69 sec
+      Start 37: test-moe-cache-ops
+ 4/19 Test #37: test-moe-cache-ops ....................   Passed    0.03 sec
+      Start 38: test-sleep
+ 5/19 Test #38: test-sleep ............................   Passed    0.13 sec
+      Start 39: test-backend-sched
+ 6/19 Test #39: test-backend-sched ....................   Passed    0.03 sec
+      Start 41: test-tiled-mulmat
+ 7/19 Test #16: test-generate-models ..................   Passed    2.40 sec
+      Start 19: test-llama-context
+ 8/19 Test #30: test-download-model ...................   Passed    6.86 sec
+      Start 32: test-thread-safety
+ 9/19 Test #32: test-thread-safety ....................   Passed    0.50 sec
+      Start 45: test-barrier
+10/19 Test #45: test-barrier ..........................   Passed    1.65 sec
+      Start 46: test-quantize-fns
+11/19 Test #41: test-tiled-mulmat .....................   Passed   10.89 sec
+      Start 47: test-quantize-perf
+12/19 Test #47: test-quantize-perf ....................   Passed    0.14 sec
+      Start 48: test-rope
+13/19 Test #48: test-rope .............................   Passed    0.10 sec
+      Start 49: test-col2im-1d
+14/19 Test #49: test-col2im-1d ........................   Passed    0.04 sec
+      Start 50: test-conv-1d
+15/19 Test #50: test-conv-1d ..........................   Passed    0.04 sec
+      Start 51: test-gelu-quick
+16/19 Test #51: test-gelu-quick .......................   Passed    0.05 sec
+      Start 57: test-backend-tensor
+17/19 Test #57: test-backend-tensor ...................   Passed    0.21 sec
+18/19 Test #46: test-quantize-fns .....................   Passed    8.00 sec
+19/19 Test #19: test-llama-context ....................   Passed   22.08 sec
+
+100% tests passed, 0 tests failed out of 19
+
+Label Time Summary:
+main                     =   2.49 sec*proc (7 tests)
+main backend             =   0.50 sec*proc (1 test)
+main behavior            =   9.64 sec*proc (2 tests)
+main behavior backend    =  35.73 sec*proc (8 tests)
+
+Total Test time (real) =  24.52 sec
+
+real	0m24.637s
+user	0m0.015s
+sys	0m0.031s
