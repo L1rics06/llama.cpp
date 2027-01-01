@@ -2,6 +2,18 @@
 
 这是课程分支的 Windows CPU 与 CUDA 工具。实验设计、输入来源和记录见[资料仓库](https://github.com/L1rics06/qwen-materials)。保留上游根目录的说明，课程改动集中在此目录。
 
+## 快速核对报告
+
+[六页报告](https://github.com/L1rics06/qwen-materials/blob/main/report/Qwen3.pdf) · [单线程复现实验](B5.md) · [上游 PR #36471](https://github.com/ggml-org/llama.cpp/pull/36471) · [最终代码差异](https://github.com/ggml-org/llama.cpp/pull/36471/files)
+
+把本仓库的 `course/qwen-inference` 分支和资料仓库分别克隆为同级的 `core` 与 `materials`，在二者的父目录执行以下命令。离线复算只用 Python 3.11 以上版本的标准库，无需模型或显卡。
+
+```powershell
+python core/course/verify_results.py
+```
+
+脚本从归档记录复算线程扫描、设备测速、逐题得分和单线程优化幅度，再对照 WikiText 运行日志及已归档的哈希。重新生成预测文件需按 [B5](B5.md) 下载权重和语料。执行全部单元测试还需要下文的编译环境。
+
 ## A1 · 在 CPU 上生成第一句话
 
 已部署的电脑在核心仓库根目录直接运行下面的命令。初次部署先按下节构建，再运行 `python course/a1.py --fetch` 下载并核验模型。再次执行只校验已有文件。
