@@ -1,6 +1,6 @@
 # Qwen 小模型的本机推理实验
 
-计算机组成与体系结构课程项目　[六页报告 PDF](report/Qwen3.pdf) · [代码与复现](https://github.com/L1rics06/llama.cpp/tree/course/qwen-inference/course) · [候选补丁](https://github.com/L1rics06/llama.cpp/tree/perf/q8-single-thread)
+计算机组成与体系结构课程项目　[六页报告 PDF](report/Qwen3.pdf) · [代码与复现](https://github.com/L1rics06/llama.cpp/tree/course/qwen-inference/course) · [答辩 PPT](slides/Qwen3.pptx) · [上游 PR #36471](https://github.com/ggml-org/llama.cpp/pull/36471)
 
 **单线程 SIMD 优化**　在同一性能核、同一指令集和同一份 Q8_0 权重下，生成吞吐由 10.32 提高到 11.30 token/s，增幅为 9.47%。[WikiText-2 两块对照和本机 CI](experiments/2026-12-31-b5/README.md)附预测记录、测试范围和复跑说明。
 
@@ -35,8 +35,11 @@ git clone -b course/qwen-inference https://github.com/L1rics06/llama.cpp.git cor
 git -C core remote add upstream https://github.com/ggml-org/llama.cpp.git
 git clone https://github.com/L1rics06/qwen-materials.git materials
 New-Item -ItemType Directory -Force -Path local/models,local/runs,local/course
+python core/course/verify_results.py
 code materials/qwen.code-workspace
 ```
+
+其中 `verify_results.py` 从原始记录复算主要结果。使用 Python 3.11 以上版本即可，无需下载模型。
 
 两个仓库分别提交。核心仓库的 `origin` 是个人 fork，`upstream` 指向原项目。课程工作在 `course/qwen-inference`，保留 `master` 跟踪上游。请用各自的 Git 身份提交实际完成的工作。
 
