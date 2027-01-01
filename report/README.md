@@ -1,6 +1,6 @@
 # Qwen3 量化与 SIMD 推理优化
 
-[公开报告 PDF，6 页](Qwen3.pdf) · [Word 生成脚本](build.py) · [原始实验记录](../experiments/) · [数据来源](../sources/)
+[公开报告 PDF，6 页](Qwen3.pdf) · [上游 PR #36471](https://github.com/ggml-org/llama.cpp/pull/36471) · [Word 生成脚本](build.py) · [原始实验记录](../experiments/) · [数据来源](../sources/)
 
 按课程 Word 模板生成。正文所列数值为上述归档的固定快照，图 1 从 A4 的 summary.csv 重绘。公开版隐去姓名和学号。上游 PR 状态以报告生成时为准。
 

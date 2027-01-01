@@ -1,6 +1,6 @@
 # B5 · 原始 Q8_0 布局的单线程 AVX-VNNI 优化
 
-[候选分支](https://github.com/L1rics06/llama.cpp/tree/perf/q8-single-thread)已推至个人 fork。尚未向上游发起 PR。[提交流程与准备清单](../../docs/b5-pr.md) · [复现实验](https://github.com/L1rics06/llama.cpp/blob/81c0f56363f1c3b0ad51e2e47a408af0824e5e3f/course/B5.md) · [全部数据汇总](summary.csv)
+[上游 PR #36471](https://github.com/ggml-org/llama.cpp/pull/36471) · [候选分支](https://github.com/L1rics06/llama.cpp/tree/perf/q8-single-thread) · [提交记录](../../docs/b5-pr.md) · [复现实验](https://github.com/L1rics06/llama.cpp/blob/81c0f56363f1c3b0ad51e2e47a408af0824e5e3f/course/B5.md) · [全部数据汇总](summary.csv)
 
 ## 这次比较的是什么
 
@@ -30,4 +30,4 @@
 - Clang 提取候选函数后完成 4096 个精确点积与 1120 个 −128 边界校验，共 5216 项。边界测试要求返回 false 且未改写输出，保留原有回调的数值语义。
 - 早期 README 两块 64 token 冒烟测试的[基线](v2/ppl-base.txt)与[候选](v2/ppl-patch.txt)均为 6.5397 ± 2.31984。
 - WikiText-2 raw v1 前两块，单线程、微批次 1，Qwen3-1.7B Q8_0 的[基线](wiki/base.txt)与[候选](wiki/patch.txt)均为 **12.1440 ± 1.30709**。1,022 个预测位置的压缩文件均为 310,573,572 字节，[SHA-256 相同](wiki/wiki.json)。仅说明样本内在保存精度下吻合。[复现代码及版本](https://github.com/L1rics06/llama.cpp/blob/81c0f56363f1c3b0ad51e2e47a408af0824e5e3f/course/b5_wiki.py)。
-- [本机 CI](ci/README.md) 主测试 19/19，CPU 算子 30,503/30,503。整趟最后缺外部 time 命令，恢复环境后单独复跑模型组 5/5。未运行上游托管 CI，未向上游发布 PR。
+- [本机 CI](ci/README.md) 主测试 19/19，CPU 算子 30,503/30,503。整趟最后缺外部 time 命令，恢复环境后单独复跑模型组 5/5。上游结果见 [PR Checks](https://github.com/ggml-org/llama.cpp/pull/36471/checks)。

@@ -11,6 +11,7 @@ from docx import Document
 from docx.shared import Cm, Pt, RGBColor
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -27,6 +28,7 @@ number = person.get('number') or '__'
 author = person.get('name','个人项目')
 sid = person.get('id','公开版隐去')
 up = 'https://github.com/ggml-org/llama.cpp'
+pr = f'{up}/pull/36471'
 fork = 'https://github.com/L1rics06/llama.cpp'
 data = 'https://github.com/L1rics06/qwen-materials'
 doc.core_properties.author = author if private else 'L1rics06'
@@ -126,7 +128,16 @@ page=OxmlElement('w:fldSimple')
 page.set(qn('w:instr'),'PAGE')
 foot._p.append(page)
 table([['角色','姓名','学号'],['组长（独立完成）',author,sid]],[5,4,7],orig=people)
-table([['仓库','URL'],['上游原始仓库',up],['核心仓库',fork],['资料仓库',data],['向上游 PR','无（候选分支已推送至个人 fork）']],[4.6,11.4],orig=repos)
+table([['仓库','URL'],['上游原始仓库',up],['核心仓库',fork],['资料仓库',data],['向上游 PR',pr]],[4.6,11.4],orig=repos)
+for row, url in enumerate((up, fork, data, pr), start=1):
+    p = repos.cell(row, 1).paragraphs[0]
+    link = OxmlElement('w:hyperlink')
+    link.set(qn('r:id'), p.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    r = p.runs[0]
+    r.font.color.rgb = RGBColor.from_string('19456B')
+    r.underline = True
+    link.append(r._r)
+    p._p.append(link)
 head(4)
 para('本地 Agent 收到一句“把明天十点的安排加入日历”后，需要读完指令，再逐个生成工具名和参数。用户既关心等待时间，也关心日期、时间是否正确。本项目用 Qwen3-1.7B 检验两个问题：降低权重精度能加快多少，保持权重不变时又能否靠 CPU 指令优化进一步提速？')
 para('基础实验从同一份权重生成三种格式，分开测量输入处理、逐步生成和回答质量。进阶实验从 C 语言点积开始，比较编译器自动向量化、llama.cpp 原有 SIMD 和四行复用实现，最后将候选函数接入整模型。测试只模拟工具调用，不执行真实操作。')
@@ -231,7 +242,7 @@ para('表 4　PPL 使用相同的 Qwen3-1.7B Q8_0 权重，CPU 单线程、微�
 para('CI 从指定提交重新构建，分层检验编译、算子和模型行为。Windows 上关闭了警告即错误。上游脚本最后一步因缺少外部 time 命令退出，恢复下载代理并用 Bash 计时函数后单独复跑模型阶段通过。另测 Qwen3-0.6B 的 12 种格式，Q2_K 困惑度为 67.3273，上游脚本对它豁免阈值检查。其余 11 种均低于 20。这里记录的是本机检查。')
 head(13)
 para('若主要目标是单请求生成吞吐，本机优先选择 CUDA 与 Q4_K_M；涉及真实工具时，还要校验参数。若只能使用单个性能核，保持 Q8_0 原布局并共享输入，可在本机提高 9.47% 的生成吞吐。多线程尚未显示稳定收益。')
-para('下一步应在其他支持 AVX-VNNI 的处理器上复测，扩大语料和工具题规模，并用硬件计数器验证带宽解释。候选代码已推送至个人 fork，尚未向上游发起 PR。')
+para('下一步应在其他支持 AVX-VNNI 的处理器上复测，扩大语料和工具题规模，并用硬件计数器验证带宽解释。已于 2027 年 1 月 1 日提交上游 PR #36471，提交时尚未合并。')
 head(15)
 para('项目使用 Codex 辅助讨论选题、编写 Python 脚本和 C 内核、自编测试题、调试 Windows 构建、整理数据和撰写报告。通过模型与程序哈希、反汇编、边界测试、反序复测和逐题输出交叉核验。实验数值来自本机运行。AI 自编题可能存在题型偏差，不能替代外部评测。')
 para('复核入口：资料仓库 sources/README.md 汇集来源与许可，experiments/2026-12-31-b5 下的 summary.csv、wiki 和 ci 分别保存计时、预测校验和测试记录。',small=True)
@@ -248,5 +259,5 @@ if private:
 课程分支：{fork}/tree/course/qwen-inference
 优化分支：{fork}/tree/perf/q8-single-thread
 资料仓库：{data}
-向上游 PR：无
+向上游 PR：{pr}
 """,encoding='utf-8-sig')

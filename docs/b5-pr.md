@@ -1,5 +1,7 @@
 # B5 · 第一次向 llama.cpp 提交 PR
 
+2027 年 1 月 1 日通过 GitHub CLI 提交了[正式 PR #36471](https://github.com/ggml-org/llama.cpp/pull/36471)，创建时为 Open，非草稿。包含 [2 个提交](https://github.com/ggml-org/llama.cpp/pull/36471/commits)，[4 个文件](https://github.com/ggml-org/llama.cpp/pull/36471/files)共增加 63 行，分支末端为 df220ea96。已披露 Codex 参与实现、测试、计时、分析和 PR 描述。审查意见和合并情况以 PR 时间线为准。
+
 ## 仓库和分支怎么选
 
 | 用途 | 仓库 | 分支 |
@@ -33,7 +35,7 @@ git diff upstream/master...HEAD
 
 - i7-13650HX，MSVC Release，双方 AVX-VNNI，Qwen3-1.7B Q8_0，逻辑处理器 6。单线程 tg64 每版 6 个样本，10.32 ± 0.10 到 11.30 ± 0.26 token/s，+9.47%。14 线程 tg32 两轮 +4.10% 和 −0.92%，多线程不走补丁。[原始计时](../experiments/2026-12-31-b5/v2/)及[反序对照](../experiments/2026-12-31-b5/v2-control/)。
 - [WikiText-2 raw v1](../experiments/2026-12-31-b5/wiki/) 两块共 1,022 个预测位置，单线程、微批次 1，两版均为 12.1440 ± 1.30709。仅压缩预测文件按字节校验。
-- [本机 CPU CI](../experiments/2026-12-31-b5/ci/) 19 项主测试、30,503 项 CPU 算子、5 项模型测试通过。明确说明警告设置和最后一步单独复跑。上游托管检查尚未触发。引用 [CUDA 14 项子集](../experiments/2026-12-31-b5/cuda.txt)时保留测试过滤条件。
+- [本机 CPU CI](../experiments/2026-12-31-b5/ci/) 19 项主测试、30,503 项 CPU 算子、5 项模型测试通过。明确说明警告设置和最后一步单独复跑。[上游托管检查](https://github.com/ggml-org/llama.cpp/pull/36471/checks)另行记录。引用 [CUDA 14 项子集](../experiments/2026-12-31-b5/cuda.txt)时保留测试过滤条件。
 - 若使用 Codex 辅助的公开文字，按上游要求在末尾附上 `_Written with Codex_`。本人核对代码与报告后再确认模板中的贡献条款。
 
 ## 在 GitHub 准备页面
